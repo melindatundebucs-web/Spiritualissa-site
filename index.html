@@ -410,7 +410,20 @@ justify-self: start;
         font-size: 28px;
       }
     }
-  </style>
+  
+    /* Accessible navigation and reading results */
+    .top-nav-link,.side-link,.angel-link {background:none;border:0;color:inherit;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;}
+    .side-link{font-size:15px;color:#ffe6a7;}.angel-link{font-size:18px;color:#ffc97a;display:block;margin:auto;}.top-nav-link:focus-visible,.side-link:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #ffc97a;outline-offset:4px;}
+    .mobile-brand,.mobile-menu,.services-toggle{display:none;}
+    .reading-result:not([hidden]),.angel-result:not([hidden]){margin-top:24px;padding-top:20px;border-top:1px solid #a87a4d66;}
+    .reading-result h2,.angel-result h3{font-size:22px;text-align:center;margin-bottom:16px;color:#ffda99;}.reading-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;}.reading-item{background:#3a205633;border:1px solid #d5ab6955;border-radius:14px;padding:16px;}.reading-item small{font-size:12px;color:#d9bd95;text-transform:uppercase;letter-spacing:.08em;}.reading-item h3{font-size:20px;color:#ffda99;margin:8px 0;}.reading-item p,.angel-result p{font-size:15px;line-height:1.55;}.angel-result{text-align:center;}
+    dialog{width:min(90vw,540px);max-width:540px;max-height:85vh;margin:auto;padding:28px;border:1px solid #b78a54;border-radius:22px;background:#28143b;color:#ffeacd;box-shadow:0 12px 50px #000b;overflow:auto;}
+    dialog::backdrop{background:#080311bb;}dialog h2{font-size:25px;color:#ffda99;margin:0 30px 16px 0;}dialog p{line-height:1.6;margin:0 0 14px;}dialog button.close-dialog{float:right;background:none;color:#ffda99;border:0;font-size:26px;cursor:pointer;line-height:1;}dialog label{display:block;margin:12px 0 7px;}dialog input,dialog select{font:inherit;width:100%;padding:12px;border:1px solid #d0a368;border-radius:9px;color:#ffeacd;background:#170b26;}dialog .topic-action{color:#2b0d17;background:#f6c57c;border:0;border-radius:20px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;margin:12px 0;display:block;}dialog .topic-output{padding:9px 0;}
+    @media(max-width:900px){
+      .top-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px;text-align:left;}.top-nav{display:none}.top-logo-center{gap:9px;justify-content:flex-start}.logo-main{height:46px;max-width:65px;object-fit:contain;filter:drop-shadow(0 0 6px #ffc97a88);}.mobile-brand{display:block;font-size:12px;letter-spacing:1.5px;font-weight:650;color:#ffda99;}.mobile-menu{display:block;}.mobile-menu summary{cursor:pointer;list-style:none;padding:9px 12px;border:1px solid #d6aa6a99;border-radius:10px;font-size:14px;color:#ffda99;white-space:nowrap;}.mobile-menu summary::-webkit-details-marker{display:none;}.mobile-menu-content{position:absolute;top:100%;left:0;right:0;z-index:11;background:#29123f;border-bottom:1px solid #b18557;box-shadow:0 10px 20px #0008;padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:6px;}.mobile-menu-content button{background:transparent;color:#ffeacd;border:0;border-radius:8px;text-align:left;padding:12px 8px;font:inherit;cursor:pointer;}.mobile-menu-content button:hover{background:#f6c57c22;}
+      .page{display:flex;flex-direction:column;padding:14px 14px 24px;gap:18px;}.sidebar{padding:15px;border:1px solid #ffdcbe33;border-radius:18px;box-shadow:0 8px 20px #0004;}.profile{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto;gap:3px 14px;text-align:left;align-items:center;margin:0;}.profile-photo-wrap{grid-row:1/3;margin:0;padding:2px;width:76px;height:76px;box-shadow:0 0 12px #f6c57c55;}.profile-photo{width:72px;height:72px;}.profile-logo{display:none;}.profile-name{display:block;font-size:clamp(12px,3.8vw,16px);letter-spacing:.12em;margin:0;align-self:end;color:#f6c57c;}.profile-sub{font-size:12px;margin:0;align-self:start;}.services-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:0;border-top:1px solid #cfa86f44;color:#ffe6a7;font:inherit;font-size:14px;cursor:pointer;margin-top:12px;padding:12px 0 0;}.services-toggle::after{content:'＋';}.services-toggle[aria-expanded=true]::after{content:'−';}.side-nav{display:none;}.sidebar[data-services-open=true] .side-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;}.side-link{font-size:13px;text-align:left;padding:10px 5px;line-height:1.3;}.side-link::before{display:none;}.main{gap:16px;}.card{padding:24px 18px;border-radius:22px;box-shadow:0 10px 24px #0005;}.card-title{font-size:clamp(23px,6.6vw,32px);line-height:1.2;letter-spacing:0;margin-bottom:12px;}.card-subtitle{font-size:15px;line-height:1.5;margin:0 auto 20px;}.draw-buttons{display:grid;grid-template-columns:1fr;gap:12px;margin:0;}.draw-btn{font-size:16px;min-width:0;width:100%;padding:14px 12px;box-shadow:0 0 14px #f6c57c55;}.draw-hint{margin-top:15px;font-size:12px;}.angel-title{font-size:21px;line-height:1.3;}.angel-link{font-size:16px;}.footer{font-size:12px;padding:6px;}.footer-links{line-height:1.8;}.reading-grid{grid-template-columns:1fr;}
+    }
+</style>
 </head>
 
 <body>
@@ -418,19 +431,20 @@ justify-self: start;
   <header class="top-bar">
     <div class="top-inner">
       <nav class="top-nav left">
-        <span class="top-nav-link">HOROSCOPE</span>
-        <span class="top-nav-link">ASTROLOGY</span>
-        <span class="top-nav-link">NUMEROLOGY</span>
+        <button type="button" class="top-nav-link" data-topic="horoscope">HOROSCOPE</button>
+        <button type="button" class="top-nav-link" data-topic="astrology">ASTROLOGY</button>
+        <button type="button" class="top-nav-link" data-topic="numerology">NUMEROLOGY</button>
       </nav>
     <div class="top-logo-center">
-  <img src="logo-icon.png" class="logo-main">
+  <img src="logo-icon.png" class="logo-main" alt="Spiritualissa"><span class="mobile-brand">SPIRITUALISSA</span>
 </div>
 
 <nav class="top-nav right">
-        <span class="top-nav-link">CONTACT</span>
-        <span class="top-nav-link">MORE</span>
-        <span class="top-nav-link">SIGN IN</span>
+        <button type="button" class="top-nav-link" data-topic="contact">CONTACT</button>
+        <button type="button" class="top-nav-link" data-topic="more">MORE</button>
+        <button type="button" class="top-nav-link" data-topic="sign-in">SIGN IN</button>
       </nav>
+      <details class="mobile-menu" id="mobile-menu"><summary>☰ Menu</summary><div class="mobile-menu-content"><button type="button" data-topic="tarot">Tarot readings</button><button type="button" data-topic="angel">Angel message</button><button type="button" data-topic="horoscope">Horoscope</button><button type="button" data-topic="astrology">Astrology</button><button type="button" data-topic="numerology">Numerology</button><button type="button" data-topic="services">Rituals & talismans</button><button type="button" data-topic="about">About</button><button type="button" data-topic="booking">Private reading</button><button type="button" data-topic="contact">Contact</button><button type="button" data-topic="sign-in">Sign in</button></div></details>
     </div>
   </header>
 
@@ -451,55 +465,101 @@ justify-self: start;
         <div class="profile-sub">Angel guidance • Rituals • Tarot</div>
       </div>
 
-      <nav class="side-nav">
-        <div class="side-link">Love Ritual</div>
-        <div class="side-link">Money Ritual</div>
-        <div class="side-link">New Moon Ritual</div>
-        <div class="side-link">Full Moon Wealth Ritual</div>
-        <div class="side-link">Money Talismans</div>
-        <div class="side-link">Love Talismans</div>
-        <div class="side-link">Protection Talismans</div>
-        <div class="side-link">Articles</div>
+      <button class="services-toggle" aria-expanded="false" aria-controls="services-nav" type="button">Rituals, talismans & articles</button><nav class="side-nav" id="services-nav">
+        <button type="button" class="side-link" data-topic="love-ritual">Love Ritual</button>
+        <button type="button" class="side-link" data-topic="money-ritual">Money Ritual</button>
+        <button type="button" class="side-link" data-topic="new-moon-ritual">New Moon Ritual</button>
+        <button type="button" class="side-link" data-topic="full-moon-wealth-ritual">Full Moon Wealth Ritual</button>
+        <button type="button" class="side-link" data-topic="money-talismans">Money Talismans</button>
+        <button type="button" class="side-link" data-topic="love-talismans">Love Talismans</button>
+        <button type="button" class="side-link" data-topic="protection-talismans">Protection Talismans</button>
+        <button type="button" class="side-link" data-topic="articles">Articles</button>
       </nav>
     </aside>
 
     <!-- JOBB OLDALI TARTALOM -->
     <main class="main">
       <!-- PREDICTIONS BOX -->
-      <section class="card predictions-card">
+      <section class="card predictions-card" id="tarot-reading" tabindex="-1">
         <h1 class="card-title">Spiritualissa’s predictions box</h1>
         <p class="card-subtitle">
           Choose your cards. Focus on your question. Breathe in, relax, and receive your message.
         </p>
 
         <div class="draw-buttons">
-          <button class="draw-btn">Draw 1 card</button>
-          <button class="draw-btn">Draw 3 cards</button>
-          <button class="draw-btn">Draw 10 cards</button>
+          <button type="button" class="draw-btn" data-draw="1">Draw 1 card</button>
+          <button type="button" class="draw-btn" data-draw="3">Draw 3 cards</button>
+          <button type="button" class="draw-btn" data-draw="10">Draw 10 cards</button>
         </div>
 
         <p class="draw-hint">
-          (Soon these buttons will open your free automatic readings. ✨)
-        </p>
+          Free symbolic readings for reflection and self-discovery.
+        </p><div id="reading-result" class="reading-result" aria-live="polite" hidden></div>
       </section>
 
       <!-- ANGEL MESSAGE BOX -->
-      <section class="card angel-card">
+      <section class="card angel-card" id="angel-message" tabindex="-1">
         <h2 class="angel-title">Your Guardian Angel wants to send a message.</h2>
-        <div class="angel-link">
-          Click for your personal Angel Message
-        </div>
+        <button type="button" class="angel-link" id="angel-draw">Click for your personal Angel Message</button><div class="angel-result" id="angel-result" aria-live="polite" hidden></div>
       </section>
 
       <!-- LÁBLÉC -->
       <footer class="footer">
         © 2025 Spiritualissa. All rights reserved.
         <div class="footer-links">
-          <a href="#">About Spiritualissa</a> ·
-          <a href="#">Book a private reading</a>
+          <a href="#about" data-topic="about">About Spiritualissa</a> ·
+          <a href="#booking" data-topic="booking">Book a private reading</a>
         </div>
       </footer>
     </main>
   </div>
+
+<dialog id="topic-dialog" aria-labelledby="topic-heading"><button type="button" class="close-dialog" id="dialog-close" aria-label="Close">×</button><h2 id="topic-heading"></h2><div id="topic-content"></div></dialog>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const major=[['The Fool','Make room for a new beginning. Take one curious, thoughtful step without needing every answer.'],['The Magician','Notice the tools and talents already available to you. Choose one small action that turns an idea into reality.'],['The High Priestess','Pause and listen to your inner voice. You do not need to share or act on every thought immediately.'],['The Empress','Nurture something that matters. Make space for creativity, care, and receiving as well as giving.'],['The Emperor','Create a supportive structure. A clear boundary or practical plan could bring steadiness.'],['The Hierophant','Consider what wisdom, tradition, or guidance means to you. Keep what feels meaningful and question what does not.'],['The Lovers','Explore the values behind a choice. Align your decisions with the relationships and commitments that matter.'],['The Chariot','Gather your attention around a clear direction. Progress may come through patience and purposeful effort.'],['Strength','Meet a difficult moment with gentleness and courage. Quiet confidence can be more powerful than force.'],['The Hermit','Give yourself a little quiet time. Reflection may help you separate your own needs from outside expectations.'],['Wheel of Fortune','Notice the cycles of change around you. Focus on the choices you can make while allowing uncertainty to exist.'],['Justice','Look at the situation fairly. What would an honest, balanced and responsible decision look like?'],['The Hanged Man','A pause is not necessarily a setback. Try looking at your question from a different perspective.'],['Death','Consider what may be ready to end or change. Letting go can create space for something new.'],['Temperance','Seek a sustainable balance. Small adjustments and patience may help things come together.'],['The Devil','Notice a habit or attachment that feels limiting. Ask where you might choose more freedom or self-compassion.'],['The Tower','When expectations shift, return to what is solid and supportive. You can rebuild one step at a time.'],['The Star','Make space for hope and restoration. Remember the possibilities that still exist, even when the path is uncertain.'],['The Moon','Not everything is clear right now. Give yourself time to distinguish feelings, assumptions, and facts.'],['The Sun','Welcome clarity and simple moments of joy. Notice what energizes you and share it with care.'],['Judgement','Reflect on what you have learned. A conscious new choice may help you move beyond an old pattern.'],['The World','Acknowledge what you have completed. Consider how the experience can guide your next chapter.']];
+const ranks=[['Ace','A new opportunity invites your attention.'],['Two','Consider your options and what a balanced choice would mean.'],['Three','Explore how collaboration, growth, or expression can support you.'],['Four','Notice where stability helps and where it becomes a limitation.'],['Five','A tension invites reflection on what you need and what can change.'],['Six','Consider what support, generosity, or harmony looks like today.'],['Seven','Pause to assess your approach before taking the next step.'],['Eight','Focus on the habits and effort that shape your progress.'],['Nine','Recognize what you have learned and what still needs care.'],['Ten','Notice the bigger picture and what this phase has taught you.'],['Page','Approach the question with curiosity and a willingness to learn.'],['Knight','Think about how to bring energy and intention into action.'],['Queen','Explore how wisdom, care and confidence can support your choices.'],['King','Bring responsibility and clarity to your next decision.']];
+const suits=[['Wands','Reflect on your inspiration, ambitions and creative energy.'],['Cups','Reflect on your emotions, connections and compassion.'],['Swords','Reflect on your thoughts, communication and clarity.'],['Pentacles','Reflect on your routines, resources and practical foundations.']];
+const deck=major.concat(suits.flatMap(([s,t])=>ranks.map(([r,m])=>[r+' of '+s,m+' '+t])));
+const positions={1:['Your reflection'],3:['Past influence','Present energy','Possible direction'],10:['Current situation','Challenge','Foundation','Recent past','Conscious aim','Next step','Your role','External influences','Hopes and fears','Possible direction']};
+function shuffled(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function el(tag,txt,cls){const node=document.createElement(tag);if(txt!==undefined)node.textContent=txt;if(cls)node.className=cls;return node;}
+function draw(n){const result=$('reading-result');result.replaceChildren(el('h2',n===1?'Your card':n===3?'Your three-card reading':'Your ten-card reading'));const grid=el('div',undefined,'reading-grid');shuffled(deck).slice(0,n).forEach(([name,meaning],i)=>{const a=el('article',undefined,'reading-item');a.append(el('small',positions[n][i]),el('h3',name),el('p',meaning));grid.append(a);});result.append(grid);result.hidden=false;result.scrollIntoView({block:'nearest',behavior:'smooth'});}
+document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>draw(Number(b.dataset.draw))));
+const angels=[['You are allowed to rest','You do not need to earn a moment of peace. Take a gentle breath and give yourself permission to slow down.'],['Trust your next step','You do not need to see the entire path. Choose one thoughtful step that feels right for you.'],['Make room for hope','Even a small moment of kindness can be a beginning. Look for something you can appreciate today.'],['You are worthy of care','Offer yourself the same compassion you would give someone you love.'],['Release what you cannot control','Notice what belongs to you to decide, and gently let the rest be uncertain.'],['Remember your light','Think of a quality in yourself that has carried you through difficult moments. Let it guide you today.'],['Listen with patience','Give yourself a quiet moment before answering a difficult question. Your needs deserve attention.'],['Welcome connection','Consider reaching out to someone who makes you feel heard, understood or supported.']];
+$('angel-draw').addEventListener('click',()=>{const [title,message]=shuffled(angels)[0];const r=$('angel-result');r.replaceChildren(el('h3',title),el('p',message),el('p','Take this symbolic message as an invitation to reflect.'));r.hidden=false;});
+const sidebar=document.querySelector('.sidebar');const toggle=document.querySelector('.services-toggle');function services(open){sidebar.dataset.servicesOpen=String(open);toggle.setAttribute('aria-expanded',String(open));}toggle.addEventListener('click',()=>services(toggle.getAttribute('aria-expanded')!=='true'));
+const topics={
+ 'astrology':['Astrology','Explore astrology as a symbolic language for self-reflection. Your Sun sign represents identity, the Moon sign describes emotional patterns, and the rising sign is associated with how you meet the world.','A full birth chart uses your date, time and place of birth. This section is an introduction, not a calculated birth chart.'],
+ 'about':['About Spiritualissa','Angel guidance, rituals and tarot for self-reflection and personal growth. Tarot is not about waiting for destiny to happen. It is about discovering possibilities and finding the courage to shape your own future.'],
+ 'contact':['Contact','Contact details will be added when they are ready. In the meantime, you can explore the free readings and angel messages.'],
+ 'booking':['Book a private reading','Private reading booking is not open yet. Check back for appointment details. You can still enjoy the free readings on this website.'],
+ 'sign-in':['Sign in','Member accounts are not available yet. You do not need an account to use the free readings.'],
+ 'love-ritual':['Love Ritual','Set aside a quiet moment to reflect on love, self-respect, and the connections you wish to nurture. Write down what you value in a relationship. A ritual can be a symbolic reminder of your intentions, not a way to control another person.'],
+ 'money-ritual':['Money Ritual','Reflect on your relationship with abundance and practical resources. Write down one achievable goal and a small action to support it. Rituals are symbolic and do not guarantee financial outcomes.'],
+ 'new-moon-ritual':['New Moon Ritual','Use the new moon as a symbolic reminder of beginnings. Choose an intention, write it down and identify a realistic next step.'],
+ 'full-moon-wealth-ritual':['Full Moon Wealth Ritual','Use the full moon as a moment to review your intentions, acknowledge progress, and let go of habits that no longer serve you. A ritual cannot guarantee wealth.'],
+ 'money-talismans':['Money Talismans','A talisman can represent your intention to make thoughtful decisions and build a more sustainable relationship with money. No financial results are guaranteed.'],
+ 'love-talismans':['Love Talismans','A symbolic token of affection, self-worth or connection can be a reminder to practice kindness and respect.'],
+ 'protection-talismans':['Protection Talismans','A symbolic talisman can remind you of your boundaries and values, but does not replace practical safety measures or professional support.'],
+ 'articles':['Articles','A moment of reflection: before drawing a card, take a breath and choose an open-ended question. Instead of asking for a guaranteed outcome, ask what you can learn, what you can choose, or what deserves your attention.']
+};
+const dialog=$('topic-dialog'),heading=$('topic-heading'),content=$('topic-content');$('dialog-close').addEventListener('click',()=>dialog.close());
+const zodiac=[['Aries','Courage: what small initiative could you take?'],['Taurus','Steadiness: what helps you feel grounded?'],['Gemini','Curiosity: what conversation or idea deserves attention?'],['Cancer','Care: how can you honor your emotional needs?'],['Leo','Expression: what would you like to share with confidence?'],['Virgo','Clarity: what simple adjustment could help?'],['Libra','Balance: what would a fair choice look like?'],['Scorpio','Renewal: what can you gently release?'],['Sagittarius','Exploration: what perspective could broaden your horizons?'],['Capricorn','Purpose: what achievable step supports your long-term goals?'],['Aquarius','Individuality: what idea expresses your values?'],['Pisces','Imagination: what helps you connect with creativity?']];
+function action(label,fn){const b=el('button',label,'topic-action');b.type='button';b.addEventListener('click',fn);content.append(b);return b;}
+function showTopic(key){const menu=$('mobile-menu');if(menu)menu.open=false;
+ if(key==='tarot'||key==='angel'){const s=$(key==='tarot'?'tarot-reading':'angel-message');s.scrollIntoView({behavior:'smooth',block:'start'});s.focus({preventScroll:true});return;}
+ if(key==='services'){services(true);sidebar.scrollIntoView({behavior:'smooth',block:'start'});return;}
+ content.replaceChildren();if(key==='horoscope'){heading.textContent='Zodiac reflection';content.append(el('p','Choose your zodiac sign for a symbolic reflection. This is not a live astrological forecast.'));const label=el('label','Your zodiac sign');label.htmlFor='zodiac-select';const select=el('select');select.id='zodiac-select';zodiac.forEach(([n])=>{const o=el('option',n);o.value=n;select.append(o);});content.append(label,select);const out=el('p',undefined,'topic-output');out.setAttribute('aria-live','polite');action('Show reflection',()=>{out.textContent=zodiac.find(([n])=>n===select.value)[1];});content.append(out);
+ }else if(key==='numerology'){heading.textContent='Numerology';content.append(el('p','Explore your symbolic Life Path number. Your birth date stays in your browser and is not sent anywhere.'));const label=el('label','Birth date');label.htmlFor='birth-date';const input=el('input');input.type='date';input.id='birth-date';input.max=new Date().toISOString().slice(0,10);content.append(label,input);const out=el('p',undefined,'topic-output');out.setAttribute('aria-live','polite');const meanings={1:'Independence and initiative',2:'Cooperation and sensitivity',3:'Expression and creativity',4:'Stability and structure',5:'Freedom and adaptability',6:'Care and responsibility',7:'Reflection and learning',8:'Ambition and responsibility',9:'Compassion and completion',11:'Intuition and inspiration',22:'Building and vision',33:'Compassionate service'};action('Calculate',()=>{if(!input.value||!input.checkValidity()){out.textContent='Please enter a valid birth date.';return;}let n=input.value.replace(/\D/g,'').split('').reduce((s,d)=>s+Number(d),0);while(n>9&&![11,22,33].includes(n)){n=String(n).split('').reduce((s,d)=>s+Number(d),0);}out.textContent='Life Path '+n+': '+meanings[n]+'. A symbolic theme for reflection, not a prediction.';});content.append(out);
+ }else if(key==='more'){heading.textContent='Explore Spiritualissa';[['tarot','Tarot readings'],['angel','Angel message'],['services','Rituals and talismans'],['about','About Spiritualissa'],['booking','Private reading'],['articles','Articles']].forEach(([k,n])=>action(n,()=>{dialog.close();showTopic(k);}));
+ }else{const entry=topics[key];if(!entry)return;heading.textContent=entry[0];entry.slice(1).forEach(p=>content.append(el('p',p)));}
+ if(!dialog.open)dialog.showModal();}
+ document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showTopic(b.dataset.topic);}));
+})();
+</script>
+
 </body>
 </html>
