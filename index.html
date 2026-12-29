@@ -424,18 +424,22 @@ justify-self: start;
       .page{display:flex;flex-direction:column;padding:14px 14px 24px;gap:18px;}.sidebar{padding:15px;border:1px solid #ffdcbe33;border-radius:18px;box-shadow:0 8px 20px #0004;}.profile{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto;gap:3px 14px;text-align:left;align-items:center;margin:0;}.profile-photo-wrap{grid-row:1/3;margin:0;padding:2px;width:76px;height:76px;box-shadow:0 0 12px #f6c57c55;}.profile-photo{width:72px;height:72px;}.profile-logo{display:none;}.profile-name{display:block;font-size:clamp(12px,3.8vw,16px);letter-spacing:.12em;margin:0;align-self:end;color:#f6c57c;}.profile-sub{font-size:12px;margin:0;align-self:start;}.services-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:0;border-top:1px solid #cfa86f44;color:#ffe6a7;font:inherit;font-size:14px;cursor:pointer;margin-top:12px;padding:12px 0 0;}.services-toggle::after{content:'＋';}.services-toggle[aria-expanded=true]::after{content:'−';}.side-nav{display:none;}.sidebar[data-services-open=true] .side-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;}.side-link{font-size:13px;text-align:left;padding:10px 5px;line-height:1.3;}.side-link::before{display:none;}.main{gap:16px;}.card{padding:24px 18px;border-radius:22px;box-shadow:0 10px 24px #0005;}.card-title{font-size:clamp(23px,6.6vw,32px);line-height:1.2;letter-spacing:0;margin-bottom:12px;}.card-subtitle{font-size:15px;line-height:1.5;margin:0 auto 20px;}.draw-buttons{display:grid;grid-template-columns:1fr;gap:12px;margin:0;}.draw-btn{font-size:16px;min-width:0;width:100%;padding:14px 12px;box-shadow:0 0 14px #f6c57c55;}.draw-hint{margin-top:15px;font-size:12px;}.angel-title{font-size:21px;line-height:1.3;}.angel-link{font-size:16px;}.footer{font-size:12px;padding:6px;}.footer-links{line-height:1.8;}.reading-grid{grid-template-columns:1fr;}
     }
 
+    /* Spiritualissa philosophy */
+    .philosophy{padding:22px clamp(20px,4vw,36px);text-align:center;border:1px solid #d5ab6955;border-radius:20px;background:linear-gradient(145deg,#2b153d,#1c0c2b);box-shadow:0 6px 22px #0005;}
+    .philosophy p{max-width:740px;margin:0 auto;color:#ffda99;font-family:Georgia,"Times New Roman",serif;font-size:clamp(18px,2.4vw,25px);line-height:1.55;font-style:italic;}
+    .philosophy cite{display:block;color:#ffe5c7;font-size:12px;letter-spacing:.13em;font-style:normal;margin-top:12px;}
     /* Fortuna product gallery */
     .fortuna-card{scroll-margin-top:16px;background:radial-gradient(circle at top,rgba(61,30,78,.95),rgba(12,5,20,.96));}
     .fortuna-card .card-title{font-size:clamp(24px,4vw,36px);color:#ffda99;}
     .fortuna-card .card-subtitle{margin-bottom:20px;}
-    .fortuna-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 auto 20px;}
+    .fortuna-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 auto 20px;}
     .fortuna-grid figure{margin:0;min-width:0;background:#1a0b29;border:1px solid #d5ab6955;border-radius:16px;overflow:hidden;}
     .fortuna-grid a{display:block;}
     .fortuna-grid img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;}
     .fortuna-grid figcaption{font-size:14px;color:#ffe5c7;text-align:center;padding:11px 8px;line-height:1.35;}
     .fortuna-instructions{line-height:1.6;text-align:center;font-size:15px;margin:0 auto 12px;max-width:650px;}
     .fortuna-note{font-size:12px;line-height:1.5;text-align:center;color:#e5c7ab;opacity:.85;}
-    @media(max-width:600px){.fortuna-grid{gap:9px;}.fortuna-grid figure{border-radius:11px;}.fortuna-grid figcaption{font-size:12px;padding:8px 4px;}}
+    @media(max-width:600px){.fortuna-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}.fortuna-grid figure:first-child{grid-column:span 2;}.fortuna-grid figure{border-radius:11px;}.fortuna-grid figcaption{font-size:12px;padding:8px 4px;}}
 </style>
 </head>
 
@@ -494,6 +498,10 @@ justify-self: start;
 
     <!-- JOBB OLDALI TARTALOM -->
     <main class="main">
+      <blockquote class="philosophy">
+        <p>Tarot is not about waiting for destiny to happen. It is about discovering the possibilities that lie ahead and finding the courage to shape your own future.</p>
+        <cite>— Alissa · Spiritualissa</cite>
+      </blockquote>
       <!-- PREDICTIONS BOX -->
       <section class="card predictions-card" id="tarot-reading" tabindex="-1">
         <h1 class="card-title">Spiritualissa’s predictions box</h1>
@@ -521,12 +529,11 @@ justify-self: start;
 
       <section class="card fortuna-card" id="fortuna" tabindex="-1" aria-labelledby="fortuna-title">
         <h2 class="card-title" id="fortuna-title">Fortuna · Spinning Oracle Pendant</h2>
-        <p class="card-subtitle">Designed and made by Spiritualissa. An iridescent pendant with eight symbolic signs and a miniature angel wing.</p>
+        <p class="card-subtitle">Designed and made by Alissa. An iridescent pendant with eight symbolic signs and a miniature angel wing.</p>
         <div class="fortuna-grid">
           <figure><a href="fortuna-in-hand.png" target="_blank" rel="noopener" aria-label="Enlarge Fortuna in hand"><img src="fortuna-in-hand.png" alt="Fortuna pendant resting in Spiritualissa’s palm, showing the raised SA pointer and eight symbols" width="1254" height="1254" loading="lazy"></a><figcaption>Fortuna in hand</figcaption></figure>
           <figure><a href="fortuna-gift-box.png" target="_blank" rel="noopener" aria-label="Enlarge gift packaging concept"><img src="fortuna-gift-box.png" alt="Purple Spiritualissa gift box with the Fortuna pendant and an embossed guide card concept" width="1254" height="1254" loading="lazy"></a><figcaption>Gift box & guide card concept</figcaption></figure>
-          <figure><a href="fortuna-detail.png" target="_blank" rel="noopener" aria-label="Enlarge pendant detail"><img src="fortuna-detail.png" alt="Close-up of the multicolored Fortuna pendant, purple cord and silvery angel wing" width="1254" height="1254" loading="lazy"></a><figcaption>Symbol & finish details</figcaption></figure>
-          <figure><a href="fortuna-spin.gif" target="_blank" rel="noopener" aria-label="Enlarge spinning demonstration"><picture><source media="(prefers-reduced-motion: reduce)" srcset="fortuna-detail.png"><img src="fortuna-spin.gif" alt="Animated demonstration: the outer symbol wheel rotates around the fixed SA pointer" width="312" height="312" loading="lazy"></picture></a><figcaption>See how Fortuna spins</figcaption></figure>
+          <figure><a href="fortuna-spin.gif" target="_blank" rel="noopener" aria-label="Enlarge spinning demonstration"><picture><source media="(prefers-reduced-motion: reduce)" srcset="fortuna-in-hand.png"><img src="fortuna-spin.gif" alt="Animated demonstration: the outer symbol wheel rotates around the fixed SA pointer" width="312" height="312" loading="lazy"></picture></a><figcaption>See how Fortuna spins</figcaption></figure>
         </div>
         <p class="fortuna-instructions"><strong>Ask a question. Spin. Reflect.</strong> Hold the top loop and flick the outer wheel. When it stops, the fixed pointer indicates a symbol for reflection.</p>
         <p class="fortuna-note">AI-assisted product visualizations based on the real pendant. The gift box and embossed guide card are design previews; the finished item may vary. Symbolic guidance for personal reflection, not a prediction.</p>
@@ -561,7 +568,7 @@ $('angel-draw').addEventListener('click',()=>{const [title,message]=shuffled(ang
 const sidebar=document.querySelector('.sidebar');const toggle=document.querySelector('.services-toggle');function services(open){sidebar.dataset.servicesOpen=String(open);toggle.setAttribute('aria-expanded',String(open));}toggle.addEventListener('click',()=>services(toggle.getAttribute('aria-expanded')!=='true'));
 const topics={
  'astrology':['Astrology','Explore astrology as a symbolic language for self-reflection. Your Sun sign represents identity, the Moon sign describes emotional patterns, and the rising sign is associated with how you meet the world.','A full birth chart uses your date, time and place of birth. This section is an introduction, not a calculated birth chart.'],
- 'about':['About Spiritualissa','Angel guidance, rituals and tarot for self-reflection and personal growth. Tarot is not about waiting for destiny to happen. It is about discovering possibilities and finding the courage to shape your own future.'],
+ 'about':['About Spiritualissa','Angel guidance, rituals and tarot for self-reflection and personal growth. Tarot is not about waiting for destiny to happen. It is about discovering the possibilities that lie ahead and finding the courage to shape your own future.'],
  'contact':['Contact','Contact details will be added when they are ready. In the meantime, you can explore the free readings and angel messages.'],
  'booking':['Book a private reading','Private reading booking is not open yet. Check back for appointment details. You can still enjoy the free readings on this website.'],
  'sign-in':['Sign in','Member accounts are not available yet. You do not need an account to use the free readings.'],
