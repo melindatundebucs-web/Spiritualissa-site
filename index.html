@@ -423,6 +423,19 @@ justify-self: start;
       .top-inner{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px;text-align:left;}.top-nav{display:none}.top-logo-center{gap:9px;justify-content:flex-start}.logo-main{height:46px;max-width:65px;object-fit:contain;filter:drop-shadow(0 0 6px #ffc97a88);}.mobile-brand{display:block;font-size:12px;letter-spacing:1.5px;font-weight:650;color:#ffda99;}.mobile-menu{display:block;}.mobile-menu summary{cursor:pointer;list-style:none;padding:9px 12px;border:1px solid #d6aa6a99;border-radius:10px;font-size:14px;color:#ffda99;white-space:nowrap;}.mobile-menu summary::-webkit-details-marker{display:none;}.mobile-menu-content{position:absolute;top:100%;left:0;right:0;z-index:11;background:#29123f;border-bottom:1px solid #b18557;box-shadow:0 10px 20px #0008;padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:6px;}.mobile-menu-content button{background:transparent;color:#ffeacd;border:0;border-radius:8px;text-align:left;padding:12px 8px;font:inherit;cursor:pointer;}.mobile-menu-content button:hover{background:#f6c57c22;}
       .page{display:flex;flex-direction:column;padding:14px 14px 24px;gap:18px;}.sidebar{padding:15px;border:1px solid #ffdcbe33;border-radius:18px;box-shadow:0 8px 20px #0004;}.profile{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto;gap:3px 14px;text-align:left;align-items:center;margin:0;}.profile-photo-wrap{grid-row:1/3;margin:0;padding:2px;width:76px;height:76px;box-shadow:0 0 12px #f6c57c55;}.profile-photo{width:72px;height:72px;}.profile-logo{display:none;}.profile-name{display:block;font-size:clamp(12px,3.8vw,16px);letter-spacing:.12em;margin:0;align-self:end;color:#f6c57c;}.profile-sub{font-size:12px;margin:0;align-self:start;}.services-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:0;border-top:1px solid #cfa86f44;color:#ffe6a7;font:inherit;font-size:14px;cursor:pointer;margin-top:12px;padding:12px 0 0;}.services-toggle::after{content:'＋';}.services-toggle[aria-expanded=true]::after{content:'−';}.side-nav{display:none;}.sidebar[data-services-open=true] .side-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;}.side-link{font-size:13px;text-align:left;padding:10px 5px;line-height:1.3;}.side-link::before{display:none;}.main{gap:16px;}.card{padding:24px 18px;border-radius:22px;box-shadow:0 10px 24px #0005;}.card-title{font-size:clamp(23px,6.6vw,32px);line-height:1.2;letter-spacing:0;margin-bottom:12px;}.card-subtitle{font-size:15px;line-height:1.5;margin:0 auto 20px;}.draw-buttons{display:grid;grid-template-columns:1fr;gap:12px;margin:0;}.draw-btn{font-size:16px;min-width:0;width:100%;padding:14px 12px;box-shadow:0 0 14px #f6c57c55;}.draw-hint{margin-top:15px;font-size:12px;}.angel-title{font-size:21px;line-height:1.3;}.angel-link{font-size:16px;}.footer{font-size:12px;padding:6px;}.footer-links{line-height:1.8;}.reading-grid{grid-template-columns:1fr;}
     }
+
+    /* Fortuna product gallery */
+    .fortuna-card{scroll-margin-top:16px;background:radial-gradient(circle at top,rgba(61,30,78,.95),rgba(12,5,20,.96));}
+    .fortuna-card .card-title{font-size:clamp(24px,4vw,36px);color:#ffda99;}
+    .fortuna-card .card-subtitle{margin-bottom:20px;}
+    .fortuna-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 auto 20px;}
+    .fortuna-grid figure{margin:0;min-width:0;background:#1a0b29;border:1px solid #d5ab6955;border-radius:16px;overflow:hidden;}
+    .fortuna-grid a{display:block;}
+    .fortuna-grid img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;}
+    .fortuna-grid figcaption{font-size:14px;color:#ffe5c7;text-align:center;padding:11px 8px;line-height:1.35;}
+    .fortuna-instructions{line-height:1.6;text-align:center;font-size:15px;margin:0 auto 12px;max-width:650px;}
+    .fortuna-note{font-size:12px;line-height:1.5;text-align:center;color:#e5c7ab;opacity:.85;}
+    @media(max-width:600px){.fortuna-grid{gap:9px;}.fortuna-grid figure{border-radius:11px;}.fortuna-grid figcaption{font-size:12px;padding:8px 4px;}}
 </style>
 </head>
 
@@ -441,10 +454,11 @@ justify-self: start;
 
 <nav class="top-nav right">
         <button type="button" class="top-nav-link" data-topic="contact">CONTACT</button>
+        <button type="button" class="top-nav-link" data-topic="fortuna">SHOP</button>
         <button type="button" class="top-nav-link" data-topic="more">MORE</button>
         <button type="button" class="top-nav-link" data-topic="sign-in">SIGN IN</button>
       </nav>
-      <details class="mobile-menu" id="mobile-menu"><summary>☰ Menu</summary><div class="mobile-menu-content"><button type="button" data-topic="tarot">Tarot readings</button><button type="button" data-topic="angel">Angel message</button><button type="button" data-topic="horoscope">Horoscope</button><button type="button" data-topic="astrology">Astrology</button><button type="button" data-topic="numerology">Numerology</button><button type="button" data-topic="services">Rituals & talismans</button><button type="button" data-topic="about">About</button><button type="button" data-topic="booking">Private reading</button><button type="button" data-topic="contact">Contact</button><button type="button" data-topic="sign-in">Sign in</button></div></details>
+      <details class="mobile-menu" id="mobile-menu"><summary>☰ Menu</summary><div class="mobile-menu-content"><button type="button" data-topic="tarot">Tarot readings</button><button type="button" data-topic="angel">Angel message</button><button type="button" data-topic="horoscope">Horoscope</button><button type="button" data-topic="astrology">Astrology</button><button type="button" data-topic="numerology">Numerology</button><button type="button" data-topic="services">Rituals & talismans</button><button type="button" data-topic="fortuna">Shop – Fortuna</button><button type="button" data-topic="about">About</button><button type="button" data-topic="booking">Private reading</button><button type="button" data-topic="contact">Contact</button><button type="button" data-topic="sign-in">Sign in</button></div></details>
     </div>
   </header>
 
@@ -473,6 +487,7 @@ justify-self: start;
         <button type="button" class="side-link" data-topic="money-talismans">Money Talismans</button>
         <button type="button" class="side-link" data-topic="love-talismans">Love Talismans</button>
         <button type="button" class="side-link" data-topic="protection-talismans">Protection Talismans</button>
+        <button type="button" class="side-link" data-topic="fortuna">Fortuna Pendant</button>
         <button type="button" class="side-link" data-topic="articles">Articles</button>
       </nav>
     </aside>
@@ -503,6 +518,19 @@ justify-self: start;
         <button type="button" class="angel-link" id="angel-draw">Click for your personal Angel Message</button><div class="angel-result" id="angel-result" aria-live="polite" hidden></div>
       </section>
 
+
+      <section class="card fortuna-card" id="fortuna" tabindex="-1" aria-labelledby="fortuna-title">
+        <h2 class="card-title" id="fortuna-title">Fortuna · Spinning Oracle Pendant</h2>
+        <p class="card-subtitle">An original Spiritualissa design. An iridescent, 3D-printed pendant with eight symbolic signs and a miniature angel wing.</p>
+        <div class="fortuna-grid">
+          <figure><a href="fortuna-in-hand.png" target="_blank" rel="noopener" aria-label="Enlarge Fortuna in hand"><img src="fortuna-in-hand.png" alt="Fortuna pendant resting in Spiritualissa’s palm, showing the raised SA pointer and eight symbols" width="1254" height="1254" loading="lazy"></a><figcaption>Fortuna in hand</figcaption></figure>
+          <figure><a href="fortuna-gift-box.png" target="_blank" rel="noopener" aria-label="Enlarge gift packaging concept"><img src="fortuna-gift-box.png" alt="Purple Spiritualissa gift box with the Fortuna pendant and an embossed guide card concept" width="1254" height="1254" loading="lazy"></a><figcaption>Gift box & guide card concept</figcaption></figure>
+          <figure><a href="fortuna-detail.png" target="_blank" rel="noopener" aria-label="Enlarge pendant detail"><img src="fortuna-detail.png" alt="Close-up of the multicolored Fortuna pendant, purple cord and silvery angel wing" width="1254" height="1254" loading="lazy"></a><figcaption>Symbol & finish details</figcaption></figure>
+          <figure><a href="fortuna-spin.gif" target="_blank" rel="noopener" aria-label="Enlarge spinning demonstration"><picture><source media="(prefers-reduced-motion: reduce)" srcset="fortuna-detail.png"><img src="fortuna-spin.gif" alt="Animated demonstration: the outer symbol wheel rotates around the fixed SA pointer" width="312" height="312" loading="lazy"></picture></a><figcaption>See how Fortuna spins</figcaption></figure>
+        </div>
+        <p class="fortuna-instructions"><strong>Ask a question. Spin. Reflect.</strong> Hold the top loop and flick the outer wheel. When it stops, the fixed pointer indicates a symbol for reflection.</p>
+        <p class="fortuna-note">AI-assisted product visualizations based on the real pendant. The gift box and embossed guide card are design previews; the finished item may vary. Symbolic guidance for personal reflection, not a prediction.</p>
+      </section>
       <!-- LÁBLÉC -->
       <footer class="footer">
         © 2025 Spiritualissa. All rights reserved.
@@ -551,10 +579,11 @@ const zodiac=[['Aries','Courage: what small initiative could you take?'],['Tauru
 function action(label,fn){const b=el('button',label,'topic-action');b.type='button';b.addEventListener('click',fn);content.append(b);return b;}
 function showTopic(key){const menu=$('mobile-menu');if(menu)menu.open=false;
  if(key==='tarot'||key==='angel'){const s=$(key==='tarot'?'tarot-reading':'angel-message');s.scrollIntoView({behavior:'smooth',block:'start'});s.focus({preventScroll:true});return;}
+ if(key==='fortuna'){const s=$('fortuna');s.scrollIntoView({behavior:'smooth',block:'start'});s.focus({preventScroll:true});return;}
  if(key==='services'){services(true);sidebar.scrollIntoView({behavior:'smooth',block:'start'});return;}
  content.replaceChildren();if(key==='horoscope'){heading.textContent='Zodiac reflection';content.append(el('p','Choose your zodiac sign for a symbolic reflection. This is not a live astrological forecast.'));const label=el('label','Your zodiac sign');label.htmlFor='zodiac-select';const select=el('select');select.id='zodiac-select';zodiac.forEach(([n])=>{const o=el('option',n);o.value=n;select.append(o);});content.append(label,select);const out=el('p',undefined,'topic-output');out.setAttribute('aria-live','polite');action('Show reflection',()=>{out.textContent=zodiac.find(([n])=>n===select.value)[1];});content.append(out);
  }else if(key==='numerology'){heading.textContent='Numerology';content.append(el('p','Explore your symbolic Life Path number. Your birth date stays in your browser and is not sent anywhere.'));const label=el('label','Birth date');label.htmlFor='birth-date';const input=el('input');input.type='date';input.id='birth-date';input.max=new Date().toISOString().slice(0,10);content.append(label,input);const out=el('p',undefined,'topic-output');out.setAttribute('aria-live','polite');const meanings={1:'Independence and initiative',2:'Cooperation and sensitivity',3:'Expression and creativity',4:'Stability and structure',5:'Freedom and adaptability',6:'Care and responsibility',7:'Reflection and learning',8:'Ambition and responsibility',9:'Compassion and completion',11:'Intuition and inspiration',22:'Building and vision',33:'Compassionate service'};action('Calculate',()=>{if(!input.value||!input.checkValidity()){out.textContent='Please enter a valid birth date.';return;}let n=input.value.replace(/\D/g,'').split('').reduce((s,d)=>s+Number(d),0);while(n>9&&![11,22,33].includes(n)){n=String(n).split('').reduce((s,d)=>s+Number(d),0);}out.textContent='Life Path '+n+': '+meanings[n]+'. A symbolic theme for reflection, not a prediction.';});content.append(out);
- }else if(key==='more'){heading.textContent='Explore Spiritualissa';[['tarot','Tarot readings'],['angel','Angel message'],['services','Rituals and talismans'],['about','About Spiritualissa'],['booking','Private reading'],['articles','Articles']].forEach(([k,n])=>action(n,()=>{dialog.close();showTopic(k);}));
+ }else if(key==='more'){heading.textContent='Explore Spiritualissa';[['tarot','Tarot readings'],['angel','Angel message'],['services','Rituals and talismans'],['fortuna','Shop – Fortuna'],['about','About Spiritualissa'],['booking','Private reading'],['articles','Articles']].forEach(([k,n])=>action(n,()=>{dialog.close();showTopic(k);}));
  }else{const entry=topics[key];if(!entry)return;heading.textContent=entry[0];entry.slice(1).forEach(p=>content.append(el('p',p)));}
  if(!dialog.open)dialog.showModal();}
  document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showTopic(b.dataset.topic);}));
