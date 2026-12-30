@@ -444,6 +444,27 @@ justify-self: start;
     .fortuna-note{font-size:12px;line-height:1.5;text-align:center;color:#e5c7ab;opacity:.85;}
     @media(max-width:600px){.fortuna-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}.fortuna-grid figure{border-radius:11px;}.fortuna-grid figcaption{font-size:12px;padding:8px 4px;}}
 
+    /* Fortune Spinner guide card */
+    .spinner-guide{max-width:760px;margin:22px auto 26px;text-align:left;}
+    .spinner-guide-title{font:600 clamp(21px,3vw,27px)/1.25 Georgia,serif;color:#ffda99;text-align:center;margin:0 0 16px;}
+    .spinner-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;}
+    .spinner-guide-panel{background:linear-gradient(145deg,#62507d,#412d60);border:2px solid #dcb875;border-radius:20px;padding:8px;box-shadow:0 8px 18px #0005;color:#ffead0;display:flex;flex-direction:column;}
+    .spinner-guide-frame{border:1px solid #dcb875;border-radius:12px;padding:13px 15px;flex:1;display:flex;flex-direction:column;}
+    .spinner-guide-header{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:3px 0 14px;border-bottom:1px solid #dcb87599;}
+    .spinner-guide-header img{width:44px;height:44px;object-fit:contain;flex:0 0 auto;}
+    .spinner-guide-header h4{font:700 clamp(16px,2.4vw,25px)/1.2 Georgia,serif;margin:0;color:#ffe1a3;letter-spacing:.025em;}
+    .spinner-guide-header p{margin:5px 0 0;font-size:12px;font-weight:600;letter-spacing:.04em;color:#ffe1a3;}
+    .spinner-guide-symbol{display:grid;grid-template-columns:41px minmax(0,1fr);align-items:start;gap:11px;padding:17px 0;border-bottom:1px solid #dcb87577;flex:1;}
+    .spinner-guide-symbol:last-child{border-bottom:0;}
+    .spinner-guide-icon{display:block;color:#ffdc91;font:38px/1.1 Georgia,serif;text-align:center;}
+    .spinner-guide-symbol h5{font-size:15px;line-height:1.3;text-transform:uppercase;color:#ffe1a3;margin:0 0 7px;}
+    .spinner-guide-symbol p{font-size:15px;line-height:1.55;margin:0;color:#fff4e5;overflow-wrap:break-word;}
+    .spinner-yes-no{padding-top:15px;font-size:14px;line-height:1.5;}
+    .spinner-yes-no h5{margin:0 0 10px;font-size:14px;line-height:1.3;color:#ffe1a3;text-transform:uppercase;}
+    .spinner-yes-no p{margin:6px 0;color:#fff4e5;}
+    .spinner-yes-no strong{color:#ffe1a3;}
+    @media(max-width:670px){.spinner-guide-grid{grid-template-columns:1fr;gap:14px;}.spinner-guide-panel{padding:7px;}.spinner-guide-frame{padding:11px 13px;}.spinner-guide-symbol{grid-template-columns:36px minmax(0,1fr);gap:10px;}.spinner-guide-icon{font-size:33px;}}
+
     /* Spiritualissa Tarot */
     #tarot-reading,#major-arcana{scroll-margin-top:90px;}
     .arcana-link{display:block;margin:16px auto 0;color:#ffda99;background:none;border:0;text-decoration:underline;text-underline-offset:4px;font:inherit;cursor:pointer;}
@@ -544,23 +565,42 @@ justify-self: start;
         </p><button class="arcana-link" type="button" data-topic="major-arcana">Explore the Major Arcana</button><div id="reading-result" class="reading-result" aria-live="polite" hidden></div>
       </section>
 
-      <!-- ANGEL MESSAGE BOX -->
-      <section class="card angel-card" id="angel-message" tabindex="-1">
-        <h2 class="angel-title">Your Guardian Angel wants to send a message.</h2>
-        <button type="button" class="angel-link" id="angel-draw">Click for your personal Angel Message</button><div class="angel-result" id="angel-result" aria-live="polite" hidden></div>
-      </section>
-
-
       <section class="card fortuna-card" id="fortuna" tabindex="-1" aria-labelledby="fortuna-title">
         <h2 class="card-title" id="fortuna-title">Fortune Spinner · Spinning Oracle Pendant</h2>
         <p class="card-subtitle">Designed and made by Alissa. An iridescent pendant with eight symbolic signs and a miniature angel wing.</p>
         <figure class="fortuna-video"><video src="fortune-spinner.mp4" controls playsinline preload="metadata" width="720" height="1280" aria-label="Watch the real Fortune Spinner in action">Your browser does not support video playback. <a href="fortune-spinner.mp4">Watch the Fortune Spinner video</a>.</video><figcaption>The real Fortune Spinner in action</figcaption></figure>
+        <p class="fortuna-instructions"><strong>Ask a question. Spin. Discover your answer.</strong> Hold the top loop and flick the outer wheel. When it stops, the symbol indicated by the pointer reveals an answer to your question.</p>
+        <section class="spinner-guide" aria-labelledby="spinner-guide-title">
+          <h3 class="spinner-guide-title" id="spinner-guide-title">Discover the meaning of your symbol</h3>
+          <div class="spinner-guide-grid">
+            <div class="spinner-guide-panel"><div class="spinner-guide-frame">
+              <div class="spinner-guide-header"><img src="logo-icon.png" alt="" loading="lazy"><div><h4>FORTUNE SPINNER</h4><p>ASK A QUESTION · SPIN · READ</p></div></div>
+              <div class="spinner-guide-symbol"><span class="spinner-guide-icon" aria-hidden="true">★</span><div><h5>The Star</h5><p>There is hope. You will find your way.</p></div></div>
+              <div class="spinner-guide-symbol"><span class="spinner-guide-icon" aria-hidden="true">☾</span><div><h5>The Moon</h5><p>Trust your intuition. Your fears are holding you back from achieving what you desire.</p></div></div>
+              <div class="spinner-guide-symbol"><span class="spinner-guide-icon" aria-hidden="true">◐</span><div><h5>The Half Moon</h5><p>You are halfway there. Don’t turn back. Keep going.</p></div></div>
+              <div class="spinner-guide-symbol"><span class="spinner-guide-icon" aria-hidden="true">⧖</span><div><h5>The Hourglass</h5><p>You need to be patient. Time is on your side.</p></div></div>
+
+            </div></div>
+            <div class="spinner-guide-panel"><div class="spinner-guide-frame">
+              <div class="spinner-guide-header"><img src="logo-icon.png" alt="" loading="lazy"><div><h4>FORTUNE SPINNER</h4><p>SPIRITUALISSA</p></div></div>
+              <div class="spinner-guide-symbol"><span class="spinner-guide-icon" aria-hidden="true">∿</span><div><h5>The Serpent</h5><p>Be cautious. Someone may be jealous of your progress and try to stand in your way. Protect your energy.</p></div></div>
+              <div class="spinner-guide-symbol"><span class="spinner-guide-icon" aria-hidden="true">☀</span><div><h5>The Sun</h5><p>A favourable turn is ahead. Be ready for an unexpected opportunity. Luck is on your side.</p></div></div>
+              <div class="spinner-guide-symbol"><span class="spinner-guide-icon" aria-hidden="true">✉</span><div><h5>The Letter</h5><p>An important message is on its way to you. You may soon receive the news you have been waiting for.</p></div></div>
+              <div class="spinner-guide-symbol"><span class="spinner-guide-icon" aria-hidden="true">✤</span><div><h5>The Four-Leaf Clover</h5><p>An unexpected blessing is coming your way. Be open to receiving abundance.</p></div></div>
+              <div class="spinner-yes-no"><h5>If you asked a yes or no question</h5><p><strong>YES:</strong> Star, Sun, Four-Leaf Clover</p><p><strong>NO:</strong> Moon, Serpent</p><p><strong>IT COULD GO EITHER WAY:</strong> Half Moon, Hourglass, Letter</p></div>
+            </div></div>
+          </div>
+        </section>
         <div class="fortuna-grid">
           <figure><a href="fortuna-in-hand.png" target="_blank" rel="noopener" aria-label="Enlarge Fortuna in hand"><img src="fortuna-in-hand.png" alt="Fortuna pendant resting in Spiritualissa’s palm, showing the raised SA pointer and eight symbols" width="1254" height="1254" loading="lazy"></a><figcaption>Fortune Spinner in hand</figcaption></figure>
           <figure><a href="fortuna-gift-box.png" target="_blank" rel="noopener" aria-label="Enlarge gift packaging concept"><img src="fortuna-gift-box.png" alt="Purple Spiritualissa gift box with the Fortuna pendant and an embossed guide card concept" width="1254" height="1254" loading="lazy"></a><figcaption>Gift box & guide card concept</figcaption></figure>
         </div>
-        <p class="fortuna-instructions"><strong>Ask a question. Spin. Reflect.</strong> Hold the top loop and flick the outer wheel. When it stops, the fixed pointer indicates a symbol for reflection.</p>
-        <p class="fortuna-note">The video shows the real, handmade Fortune Spinner. The gallery images are AI-assisted product visualizations; the gift box and embossed guide card are design previews, and the finished item may vary. Symbolic guidance for personal reflection, not a prediction.</p>
+        <p class="fortuna-note">The video shows the real, handmade Fortune Spinner. The gallery images are AI-assisted product visualizations; the gift box and embossed guide card are design previews, and the finished item may vary. For spiritual guidance and entertainment; no outcome is guaranteed.</p>
+      </section>
+      <!-- ANGEL MESSAGE BOX -->
+      <section class="card angel-card" id="angel-message" tabindex="-1">
+        <h2 class="angel-title">Your Guardian Angel wants to send a message.</h2>
+        <button type="button" class="angel-link" id="angel-draw">Click for your personal Angel Message</button><div class="angel-result" id="angel-result" aria-live="polite" hidden></div>
       </section>
       <section class="card tarot-library" id="major-arcana" tabindex="-1" aria-labelledby="major-arcana-title">
         <h2 class="card-title" id="major-arcana-title">Major Arcana</h2>
