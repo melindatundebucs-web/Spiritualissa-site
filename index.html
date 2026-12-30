@@ -432,14 +432,17 @@ justify-self: start;
     .fortuna-card{scroll-margin-top:16px;background:radial-gradient(circle at top,rgba(61,30,78,.95),rgba(12,5,20,.96));}
     .fortuna-card .card-title{font-size:clamp(24px,4vw,36px);color:#ffda99;}
     .fortuna-card .card-subtitle{margin-bottom:20px;}
-    .fortuna-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 auto 20px;}
+    .fortuna-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 auto 20px;max-width:660px;}
+    .fortuna-video{margin:0 auto 20px;max-width:320px;width:100%;overflow:hidden;border:1px solid #d5ab6955;border-radius:16px;background:#1a0b29;}
+    .fortuna-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#1a0b29;object-fit:contain;}
+    .fortuna-video figcaption{font-size:14px;color:#ffe5c7;text-align:center;padding:11px 8px;line-height:1.35;}
     .fortuna-grid figure{margin:0;min-width:0;background:#1a0b29;border:1px solid #d5ab6955;border-radius:16px;overflow:hidden;}
     .fortuna-grid a{display:block;}
     .fortuna-grid img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;}
     .fortuna-grid figcaption{font-size:14px;color:#ffe5c7;text-align:center;padding:11px 8px;line-height:1.35;}
     .fortuna-instructions{line-height:1.6;text-align:center;font-size:15px;margin:0 auto 12px;max-width:650px;}
     .fortuna-note{font-size:12px;line-height:1.5;text-align:center;color:#e5c7ab;opacity:.85;}
-    @media(max-width:600px){.fortuna-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}.fortuna-grid figure:first-child{grid-column:span 2;}.fortuna-grid figure{border-radius:11px;}.fortuna-grid figcaption{font-size:12px;padding:8px 4px;}}
+    @media(max-width:600px){.fortuna-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}.fortuna-grid figure{border-radius:11px;}.fortuna-grid figcaption{font-size:12px;padding:8px 4px;}}
 
     /* Spiritualissa Tarot */
     #tarot-reading,#major-arcana{scroll-margin-top:90px;}
@@ -482,7 +485,7 @@ justify-self: start;
         <button type="button" class="top-nav-link" data-topic="more">MORE</button>
         <button type="button" class="top-nav-link" data-topic="sign-in">SIGN IN</button>
       </nav>
-      <details class="mobile-menu" id="mobile-menu"><summary>☰ Menu</summary><div class="mobile-menu-content"><button type="button" data-topic="tarot">Tarot readings</button><button type="button" data-topic="major-arcana">Major Arcana</button><button type="button" data-topic="angel">Angel message</button><button type="button" data-topic="horoscope">Horoscope</button><button type="button" data-topic="astrology">Astrology</button><button type="button" data-topic="numerology">Numerology</button><button type="button" data-topic="services">Rituals & talismans</button><button type="button" data-topic="fortuna">Shop – Fortuna</button><button type="button" data-topic="about">About</button><button type="button" data-topic="booking">Private reading</button><button type="button" data-topic="contact">Contact</button><button type="button" data-topic="sign-in">Sign in</button></div></details>
+      <details class="mobile-menu" id="mobile-menu"><summary>☰ Menu</summary><div class="mobile-menu-content"><button type="button" data-topic="tarot">Tarot readings</button><button type="button" data-topic="major-arcana">Major Arcana</button><button type="button" data-topic="angel">Angel message</button><button type="button" data-topic="horoscope">Horoscope</button><button type="button" data-topic="astrology">Astrology</button><button type="button" data-topic="numerology">Numerology</button><button type="button" data-topic="services">Rituals & talismans</button><button type="button" data-topic="fortuna">Shop – Fortune Spinner</button><button type="button" data-topic="about">About</button><button type="button" data-topic="booking">Private reading</button><button type="button" data-topic="contact">Contact</button><button type="button" data-topic="sign-in">Sign in</button></div></details>
     </div>
   </header>
 
@@ -511,7 +514,7 @@ justify-self: start;
         <button type="button" class="side-link" data-topic="money-talismans">Money Talismans</button>
         <button type="button" class="side-link" data-topic="love-talismans">Love Talismans</button>
         <button type="button" class="side-link" data-topic="protection-talismans">Protection Talismans</button>
-        <button type="button" class="side-link" data-topic="fortuna">Fortuna Pendant</button>
+        <button type="button" class="side-link" data-topic="fortuna">Fortune Spinner</button>
         <button type="button" class="side-link" data-topic="major-arcana">Major Arcana</button>
         <button type="button" class="side-link" data-topic="articles">Articles</button>
       </nav>
@@ -549,15 +552,15 @@ justify-self: start;
 
 
       <section class="card fortuna-card" id="fortuna" tabindex="-1" aria-labelledby="fortuna-title">
-        <h2 class="card-title" id="fortuna-title">Fortuna · Spinning Oracle Pendant</h2>
+        <h2 class="card-title" id="fortuna-title">Fortune Spinner · Spinning Oracle Pendant</h2>
         <p class="card-subtitle">Designed and made by Alissa. An iridescent pendant with eight symbolic signs and a miniature angel wing.</p>
+        <figure class="fortuna-video"><video src="fortune-spinner.mp4" controls playsinline preload="metadata" width="720" height="1280" aria-label="Watch the real Fortune Spinner in action">Your browser does not support video playback. <a href="fortune-spinner.mp4">Watch the Fortune Spinner video</a>.</video><figcaption>The real Fortune Spinner in action</figcaption></figure>
         <div class="fortuna-grid">
-          <figure><a href="fortuna-in-hand.png" target="_blank" rel="noopener" aria-label="Enlarge Fortuna in hand"><img src="fortuna-in-hand.png" alt="Fortuna pendant resting in Spiritualissa’s palm, showing the raised SA pointer and eight symbols" width="1254" height="1254" loading="lazy"></a><figcaption>Fortuna in hand</figcaption></figure>
+          <figure><a href="fortuna-in-hand.png" target="_blank" rel="noopener" aria-label="Enlarge Fortuna in hand"><img src="fortuna-in-hand.png" alt="Fortuna pendant resting in Spiritualissa’s palm, showing the raised SA pointer and eight symbols" width="1254" height="1254" loading="lazy"></a><figcaption>Fortune Spinner in hand</figcaption></figure>
           <figure><a href="fortuna-gift-box.png" target="_blank" rel="noopener" aria-label="Enlarge gift packaging concept"><img src="fortuna-gift-box.png" alt="Purple Spiritualissa gift box with the Fortuna pendant and an embossed guide card concept" width="1254" height="1254" loading="lazy"></a><figcaption>Gift box & guide card concept</figcaption></figure>
-          <figure><a href="fortuna-spin.gif" target="_blank" rel="noopener" aria-label="Enlarge spinning demonstration"><picture><source media="(prefers-reduced-motion: reduce)" srcset="fortuna-in-hand.png"><img src="fortuna-spin.gif" alt="Animated demonstration: the outer symbol wheel rotates around the fixed SA pointer" width="312" height="312" loading="lazy"></picture></a><figcaption>See how Fortuna spins</figcaption></figure>
         </div>
         <p class="fortuna-instructions"><strong>Ask a question. Spin. Reflect.</strong> Hold the top loop and flick the outer wheel. When it stops, the fixed pointer indicates a symbol for reflection.</p>
-        <p class="fortuna-note">AI-assisted product visualizations based on the real pendant. The gift box and embossed guide card are design previews; the finished item may vary. Symbolic guidance for personal reflection, not a prediction.</p>
+        <p class="fortuna-note">The video shows the real, handmade Fortune Spinner. The gallery images are AI-assisted product visualizations; the gift box and embossed guide card are design previews, and the finished item may vary. Symbolic guidance for personal reflection, not a prediction.</p>
       </section>
       <section class="card tarot-library" id="major-arcana" tabindex="-1" aria-labelledby="major-arcana-title">
         <h2 class="card-title" id="major-arcana-title">Major Arcana</h2>
@@ -640,7 +643,7 @@ function showTopic(key){const menu=$('mobile-menu');if(menu)menu.open=false;
  if(key==='services'){services(true);sidebar.scrollIntoView({behavior:'smooth',block:'start'});return;}
  content.replaceChildren();if(key==='horoscope'){heading.textContent='Zodiac reflection';content.append(el('p','Choose your zodiac sign for a symbolic reflection. This is not a live astrological forecast.'));const label=el('label','Your zodiac sign');label.htmlFor='zodiac-select';const select=el('select');select.id='zodiac-select';zodiac.forEach(([n])=>{const o=el('option',n);o.value=n;select.append(o);});content.append(label,select);const out=el('p',undefined,'topic-output');out.setAttribute('aria-live','polite');action('Show reflection',()=>{out.textContent=zodiac.find(([n])=>n===select.value)[1];});content.append(out);
  }else if(key==='numerology'){heading.textContent='Numerology';content.append(el('p','Explore your symbolic Life Path number. Your birth date stays in your browser and is not sent anywhere.'));const label=el('label','Birth date');label.htmlFor='birth-date';const input=el('input');input.type='date';input.id='birth-date';input.max=new Date().toISOString().slice(0,10);content.append(label,input);const out=el('p',undefined,'topic-output');out.setAttribute('aria-live','polite');const meanings={1:'Independence and initiative',2:'Cooperation and sensitivity',3:'Expression and creativity',4:'Stability and structure',5:'Freedom and adaptability',6:'Care and responsibility',7:'Reflection and learning',8:'Ambition and responsibility',9:'Compassion and completion',11:'Intuition and inspiration',22:'Building and vision',33:'Compassionate service'};action('Calculate',()=>{if(!input.value||!input.checkValidity()){out.textContent='Please enter a valid birth date.';return;}let n=input.value.replace(/\D/g,'').split('').reduce((s,d)=>s+Number(d),0);while(n>9&&![11,22,33].includes(n)){n=String(n).split('').reduce((s,d)=>s+Number(d),0);}out.textContent='Life Path '+n+': '+meanings[n]+'. A symbolic theme for reflection, not a prediction.';});content.append(out);
- }else if(key==='more'){heading.textContent='Explore Spiritualissa';[['tarot','Tarot readings'],['major-arcana','Major Arcana'],['angel','Angel message'],['services','Rituals and talismans'],['fortuna','Shop – Fortuna'],['about','About Spiritualissa'],['booking','Private reading'],['articles','Articles']].forEach(([k,n])=>action(n,()=>{dialog.close();showTopic(k);}));
+ }else if(key==='more'){heading.textContent='Explore Spiritualissa';[['tarot','Tarot readings'],['major-arcana','Major Arcana'],['angel','Angel message'],['services','Rituals and talismans'],['fortuna','Shop – Fortune Spinner'],['about','About Spiritualissa'],['booking','Private reading'],['articles','Articles']].forEach(([k,n])=>action(n,()=>{dialog.close();showTopic(k);}));
  }else{const entry=topics[key];if(!entry)return;heading.textContent=entry[0];entry.slice(1).forEach(p=>content.append(el('p',p)));}
  if(!dialog.open)dialog.showModal();}
  document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showTopic(b.dataset.topic);}));
