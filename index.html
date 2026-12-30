@@ -586,7 +586,7 @@ function shuffled(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const
 function el(tag,txt,cls){const node=document.createElement(tag);if(txt!==undefined)node.textContent=txt;if(cls)node.className=cls;return node;}
 const readingLabels=['General Reading','If you asked about your love life','If you asked about work','If you asked about money','If you asked a yes or no question'];
 function cardImage(card,cls,lazy=false){
- const img=el('img',undefined,cls);img.src='tarot-'+String(major.indexOf(card)).padStart(2,'0')+'.webp';img.alt=card[1];if(lazy)img.loading='lazy';img.decoding='async';return img;
+ const img=el('img',undefined,cls);const i=major.indexOf(card);img.src='tarot-'+String(i).padStart(2,'0')+'.webp'+([1,9,10,12,17,18].includes(i)?'?v=relief-20261230':'');img.alt=card[1];if(lazy)img.loading='lazy';img.decoding='async';return img;
 }
 function cardMeanings(card){
  const meanings=el('div',undefined,'tarot-meanings');
