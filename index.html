@@ -484,6 +484,22 @@ justify-self: start;
     .tarot-library-card span{display:block;line-height:1.4;font-size:13px;}
     .tarot-dialog-art{display:block;width:min(180px,68%);height:auto;max-height:300px;object-fit:contain;margin:0 auto 20px;border-radius:8px;}
     @media(max-width:600px){.reading-item{grid-template-columns:1fr;gap:12px;padding:14px;}.reading-art{width:min(185px,72%);margin:0 auto;}.tarot-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.clarify-btn{width:100%;}}
+
+    /* Real product stills and face-down tarot cards */
+    .fortuna-grid[hidden],.fortuna-grid figure[hidden]{display:none;}
+    .tarot-reveal{position:relative;display:block;width:100%;aspect-ratio:2/3;padding:0;border:0;background:transparent;perspective:900px;cursor:pointer;border-radius:10px;overflow:visible;}
+    .tarot-reveal-inner{display:block;position:absolute;inset:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.25,1);}
+    .tarot-reveal.is-open .tarot-reveal-inner{transform:rotateY(180deg);}
+    .tarot-reveal-face{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:12px;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;}
+    .tarot-reveal-back{border:2px solid #eac581;background:radial-gradient(ellipse at 50% 35%,#67477d,#2e1446 63%,#15091e);box-shadow:0 6px 16px #0008,inset 0 0 0 5px #27143a,inset 0 0 0 7px #c0995c; color:#ffe3a3;}
+    .tarot-reveal-back img{width:63%;max-height:58%;object-fit:contain;filter:drop-shadow(0 1px 1px #fff3bb) drop-shadow(0 4px 3px #090411) drop-shadow(0 0 9px #f4c67977);}
+    .tarot-reveal-back span{font-size:clamp(11px,1.3vw,15px);font-weight:700;letter-spacing:.04em;text-shadow:0 2px 3px #000;}
+    .tarot-reveal-front{transform:rotateY(180deg);background:#130a21;}
+    .tarot-reveal-front .reading-art{width:100%;height:100%;max-height:none;object-fit:contain;display:block;margin:0;}
+    .tarot-reveal[aria-disabled=true]{cursor:default;}
+    .reading-unrevealed{color:#fce2c1;margin-top:12px;}
+    @media(max-width:600px){.tarot-reveal{width:min(185px,72%);margin:0 auto;}.reading-item:has(.tarot-reveal:not(.is-open)){text-align:center;}}
+    @media(prefers-reduced-motion:reduce){.tarot-reveal-inner{transition:none;}}
 </style>
 </head>
 
@@ -551,7 +567,7 @@ justify-self: start;
       <section class="card predictions-card" id="tarot-reading" tabindex="-1">
         <h1 class="card-title">Spiritualissa Tarot</h1>
         <p class="card-subtitle">
-          Choose your cards. Focus on your question. Breathe in, relax, and receive your message.
+          Focus on your question. Choose your reading, then tap each face-down card to reveal its message.
         </p>
 
         <div class="draw-buttons">
@@ -569,6 +585,10 @@ justify-self: start;
         <h2 class="card-title" id="fortuna-title">Fortune Spinner · Spinning Oracle Pendant</h2>
         <p class="card-subtitle">Designed and made by Alissa. An iridescent pendant with eight symbolic signs and a miniature angel wing.</p>
         <figure class="fortuna-video"><video src="fortune-spinner.mp4" controls playsinline preload="metadata" width="720" height="1280" aria-label="Watch the real Fortune Spinner in action">Your browser does not support video playback. <a href="fortune-spinner.mp4">Watch the Fortune Spinner video</a>.</video><figcaption>The real Fortune Spinner in action</figcaption></figure>
+        <div class="fortuna-grid" id="real-fortuna-gallery" hidden aria-label="Real Fortune Spinner close-up photographs">
+          <figure hidden><img alt="The real iridescent Fortune Spinner held in Alissa’s hand" width="640" height="640" data-still-time="25.85"><figcaption>The real Fortune Spinner in my hand</figcaption></figure>
+          <figure hidden><img alt="A close-up of the handmade Fortune Spinner and its iridescent symbols in Alissa’s hand" width="640" height="640" data-still-time="23.18"><figcaption>Close-up of the real pendant</figcaption></figure>
+        </div>
         <p class="fortuna-instructions"><strong>Ask a question. Spin. Discover your answer.</strong> Hold the top loop and flick the outer wheel. When it stops, the symbol indicated by the pointer reveals an answer to your question.</p>
         <section class="spinner-guide" aria-labelledby="spinner-guide-title">
           <h3 class="spinner-guide-title" id="spinner-guide-title">Discover the meaning of your symbol</h3>
@@ -591,11 +611,7 @@ justify-self: start;
             </div></div>
           </div>
         </section>
-        <div class="fortuna-grid">
-          <figure><a href="fortuna-in-hand.png" target="_blank" rel="noopener" aria-label="Enlarge Fortuna in hand"><img src="fortuna-in-hand.png" alt="Fortuna pendant resting in Spiritualissa’s palm, showing the raised SA pointer and eight symbols" width="1254" height="1254" loading="lazy"></a><figcaption>Fortune Spinner in hand</figcaption></figure>
-          <figure><a href="fortuna-gift-box.png" target="_blank" rel="noopener" aria-label="Enlarge gift packaging concept"><img src="fortuna-gift-box.png" alt="Purple Spiritualissa gift box with the Fortuna pendant and an embossed guide card concept" width="1254" height="1254" loading="lazy"></a><figcaption>Gift box & guide card concept</figcaption></figure>
-        </div>
-        <p class="fortuna-note">The video shows the real, handmade Fortune Spinner. The gallery images are AI-assisted product visualizations; the gift box and embossed guide card are design previews, and the finished item may vary. For spiritual guidance and entertainment; no outcome is guaranteed.</p>
+        <p class="fortuna-note">For spiritual guidance and entertainment; no outcome is guaranteed.</p>
       </section>
       <!-- ANGEL MESSAGE BOX -->
       <section class="card angel-card" id="angel-message" tabindex="-1">
@@ -637,9 +653,17 @@ function cardMeanings(card){
  return meanings;
 }
 function renderCard(card,position){
- const a=el('article',undefined,'reading-item');const body=el('div');
- body.append(el('small',position),el('h3',card[0]+' – '+card[1]),cardMeanings(card));
- a.append(cardImage(card,'reading-art'),body);return a;
+ const a=el('article',undefined,'reading-item'),body=el('div');
+ const b=el('button',undefined,'tarot-reveal');b.type='button';b.setAttribute('aria-label','Reveal '+position);b.setAttribute('aria-expanded','false');
+ const inner=el('span',undefined,'tarot-reveal-inner'),back=el('span',undefined,'tarot-reveal-face tarot-reveal-back'),front=el('span',undefined,'tarot-reveal-face tarot-reveal-front');
+ back.setAttribute('aria-hidden','true');front.setAttribute('aria-hidden','true');
+ const logo=el('img');logo.src='logo-icon.png';logo.alt='';back.append(logo,el('span','Tap to reveal'));
+ const art=cardImage(card,'reading-art');art.alt='';front.append(art);inner.append(back,front);b.append(inner);
+ body.append(el('small',position),el('p','Tap the face-down card to reveal its message.','reading-unrevealed'));
+ b.addEventListener('click',()=>{if(b.classList.contains('is-open'))return;b.classList.add('is-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-disabled','true');b.setAttribute('aria-label',card[1]+', revealed');
+ const show=()=>{body.replaceChildren(el('small',position),el('h3',card[0]+' – '+card[1]),cardMeanings(card));};
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)show();else setTimeout(show,560);});
+ a.append(b,body);return a;
 }
 function draw(n){
  const result=$('reading-result');const remaining=shuffled(major);
@@ -650,6 +674,16 @@ function draw(n){
  clarify.addEventListener('click',()=>{if(!remaining.length)return;const item=renderCard(remaining.shift(),'Clarifying card');grid.append(item);item.scrollIntoView({block:'start',behavior:'smooth'});if(!remaining.length){clarify.disabled=true;clarify.textContent='Start a new reading to draw again';}});
  result.append(grid,clarify);result.hidden=false;result.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
+
+// Capture two still photographs from Alissa’s real product video, not generated artwork.
+async function populateFortuneGallery(){
+ const gallery=$('real-fortuna-gallery');if(!gallery)return;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';
+ const wait=(event,action)=>new Promise((resolve,reject)=>{let timer;const clean=()=>{clearTimeout(timer);v.removeEventListener(event,ok);v.removeEventListener('error',fail);};const ok=()=>{clean();resolve();};const fail=()=>{clean();reject(new Error('Video frame unavailable'));};v.addEventListener(event,ok,{once:true});v.addEventListener('error',fail,{once:true});timer=setTimeout(fail,15000);action();});
+ try{await wait('loadedmetadata',()=>{v.src='fortune-spinner.mp4';v.load();});
+ for(const img of gallery.querySelectorAll('img[data-still-time]')){await wait('seeked',()=>{v.currentTime=Math.min(Number(img.dataset.stillTime),v.duration-.1);});const c=document.createElement('canvas');c.width=c.height=640;const size=Math.min(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,0,Math.round(v.videoHeight*.03125),size,size,0,0,640,640);img.src=c.toDataURL('image/jpeg',.9);img.closest('figure').hidden=false;gallery.hidden=false;}
+ }catch(error){/* Keep the real video visible even if a browser cannot extract stills. */}finally{v.removeAttribute('src');v.load();}
+}
+populateFortuneGallery();
 document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>draw(Number(b.dataset.draw))));
 const angels=[['You are allowed to rest','You do not need to earn a moment of peace. Take a gentle breath and give yourself permission to slow down.'],['Trust your next step','You do not need to see the entire path. Choose one thoughtful step that feels right for you.'],['Make room for hope','Even a small moment of kindness can be a beginning. Look for something you can appreciate today.'],['You are worthy of care','Offer yourself the same compassion you would give someone you love.'],['Release what you cannot control','Notice what belongs to you to decide, and gently let the rest be uncertain.'],['Remember your light','Think of a quality in yourself that has carried you through difficult moments. Let it guide you today.'],['Listen with patience','Give yourself a quiet moment before answering a difficult question. Your needs deserve attention.'],['Welcome connection','Consider reaching out to someone who makes you feel heard, understood or supported.']];
 $('angel-draw').addEventListener('click',()=>{const [title,message]=shuffled(angels)[0];const r=$('angel-result');r.replaceChildren(el('h3',title),el('p',message),el('p','Take this symbolic message as an invitation to reflect.'));r.hidden=false;});
@@ -692,4 +726,3 @@ function showTopic(key){const menu=$('mobile-menu');if(menu)menu.open=false;
 
 </body>
 </html>
-
