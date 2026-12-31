@@ -499,6 +499,14 @@ justify-self: start;
     .tarot-reveal[aria-disabled=true]{cursor:default;}
     .reading-unrevealed{color:#fce2c1;margin-top:12px;}
     @media(max-width:600px){.tarot-reveal{width:min(185px,72%);margin:0 auto;}.reading-item:has(.tarot-reveal:not(.is-open)){text-align:center;}}
+    /* Major Arcana draw: identical hidden cards, including on mobile. */
+    .tarot-library-card .arcana-reveal{width:100%;margin:0;cursor:inherit;}
+    .tarot-library-card .tarot-reveal-face{display:flex;}
+    .tarot-library-card .tarot-reveal-back img{aspect-ratio:auto;margin:0;}
+    .tarot-library-card .tarot-reveal-front img{width:100%;height:100%;aspect-ratio:auto;max-height:none;object-fit:contain;margin:0;}
+    .tarot-library-card .arcana-card-label{margin-top:8px;}
+    .tarot-library-card .arcana-card-label:empty{display:none;}
+    .arcana-shuffle{margin:0 auto 18px;}
     @media(prefers-reduced-motion:reduce){.tarot-reveal-inner{transition:none;}}
 </style>
 </head>
@@ -621,6 +629,7 @@ justify-self: start;
       <section class="card tarot-library" id="major-arcana" tabindex="-1" aria-labelledby="major-arcana-title">
         <h2 class="card-title" id="major-arcana-title">Major Arcana</h2>
         <p class="card-subtitle">Choose a card to discover its meaning.</p>
+        <button type="button" class="arcana-link arcana-shuffle" id="arcana-shuffle">Shuffle cards</button>
         <div id="major-arcana-grid" class="tarot-library-grid"></div>
       </section>
       <!-- LÁBLÉC -->
@@ -708,7 +717,27 @@ function showCard(card){
  heading.textContent=card[0]+' – '+card[1];content.replaceChildren(cardImage(card,'tarot-dialog-art'),cardMeanings(card));if(!dialog.open)dialog.showModal();
 }
 const arcanaGrid=$('major-arcana-grid');
-major.forEach(card=>{const b=el('button',undefined,'tarot-library-card');b.type='button';b.append(cardImage(card,undefined,true),el('span',card[0]+' – '+card[1]));b.addEventListener('click',()=>showCard(card));arcanaGrid.append(b);});
+function renderArcanaDeck(){
+  arcanaGrid.replaceChildren();
+  shuffled(major).forEach((card,index)=>{
+   const b=el('button',undefined,'tarot-library-card');b.type='button';b.setAttribute('aria-label','Tap to reveal card '+(index+1));b.setAttribute('aria-expanded','false');
+   const flip=el('span',undefined,'tarot-reveal arcana-reveal'),inner=el('span',undefined,'tarot-reveal-inner');
+   const back=el('span',undefined,'tarot-reveal-face tarot-reveal-back'),front=el('span',undefined,'tarot-reveal-face tarot-reveal-front');
+   back.setAttribute('aria-hidden','true');front.setAttribute('aria-hidden','true');
+   const logo=el('img');logo.src='logo-icon.png';logo.alt='';logo.loading='lazy';back.append(logo,el('span','Tap to reveal'));
+   const art=cardImage(card,'reading-art',true);art.alt='';front.append(art);
+   inner.append(back,front);flip.append(inner);const caption=el('span','','arcana-card-label');b.append(flip,caption);
+   b.addEventListener('click',()=>{
+    if(flip.classList.contains('is-open')){showCard(card);return;}
+    flip.classList.add('is-open');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label',card[1]+', view meaning');
+    const reveal=()=>{if(!b.isConnected)return;caption.textContent=card[0]+' – '+card[1];showCard(card);};
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)reveal();else setTimeout(reveal,650);
+   });
+   arcanaGrid.append(b);
+  });
+}
+$('arcana-shuffle').addEventListener('click',renderArcanaDeck);
+renderArcanaDeck();
 const zodiac=[['Aries','Courage: what small initiative could you take?'],['Taurus','Steadiness: what helps you feel grounded?'],['Gemini','Curiosity: what conversation or idea deserves attention?'],['Cancer','Care: how can you honor your emotional needs?'],['Leo','Expression: what would you like to share with confidence?'],['Virgo','Clarity: what simple adjustment could help?'],['Libra','Balance: what would a fair choice look like?'],['Scorpio','Renewal: what can you gently release?'],['Sagittarius','Exploration: what perspective could broaden your horizons?'],['Capricorn','Purpose: what achievable step supports your long-term goals?'],['Aquarius','Individuality: what idea expresses your values?'],['Pisces','Imagination: what helps you connect with creativity?']];
 function action(label,fn){const b=el('button',label,'topic-action');b.type='button';b.addEventListener('click',fn);content.append(b);return b;}
 function showTopic(key){const menu=$('mobile-menu');if(menu)menu.open=false;
@@ -726,3 +755,4 @@ function showTopic(key){const menu=$('mobile-menu');if(menu)menu.open=false;
 
 </body>
 </html>
+
