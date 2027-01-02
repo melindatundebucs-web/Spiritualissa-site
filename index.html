@@ -459,6 +459,8 @@ justify-self: start;
     .spinner-order .checkout-button[aria-disabled=true]{opacity:.48;pointer-events:none;cursor:not-allowed;}
     .support-link{border:1px solid #d5ab69;background:#30173f;color:#ffda99;}
     .spinner-order .optional-support{border-top:1px solid #d5ab6944;margin-top:18px;padding-top:14px;text-align:center;}
+    .booking-link{display:inline-flex;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;padding:12px 20px;border-radius:24px;text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;background:#f6c57c;color:#2b0d17;box-shadow:0 0 14px #f6c57c33;}
+    .reading-booking{margin-top:20px;text-align:center;}.reading-booking p{margin:8px 0;font-size:14px;color:#e5c7ab;line-height:1.5;}.booking-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
     .reading-support{margin-top:20px;text-align:center;}
     .reading-support p{margin:8px 0;font-size:14px;color:#e5c7ab;line-height:1.5;}
     @media(max-width:600px){.spinner-order{padding:17px;}.spinner-order .checkout-button,.spinner-order .support-link{width:100%;}}
@@ -549,7 +551,7 @@ justify-self: start;
         <button type="button" class="top-nav-link" data-topic="more">MORE</button>
         <button type="button" class="top-nav-link" data-topic="sign-in">SIGN IN</button>
       </nav>
-      <details class="mobile-menu" id="mobile-menu"><summary>☰ Menu</summary><div class="mobile-menu-content"><button type="button" data-topic="tarot">Tarot readings</button><button type="button" data-topic="major-arcana">Major Arcana</button><button type="button" data-topic="angel">Angel message</button><button type="button" data-topic="horoscope">Horoscope</button><button type="button" data-topic="astrology">Astrology</button><button type="button" data-topic="numerology">Numerology</button><button type="button" data-topic="services">Rituals & talismans</button><button type="button" data-topic="fortuna">Shop – Fortune Spinner</button><button type="button" data-topic="about">About</button><button type="button" data-topic="booking">Private reading</button><button type="button" data-topic="contact">Contact</button><button type="button" data-topic="sign-in">Sign in</button></div></details>
+      <details class="mobile-menu" id="mobile-menu"><summary>☰ Menu</summary><div class="mobile-menu-content"><button type="button" data-topic="tarot">Tarot readings</button><button type="button" data-topic="major-arcana">Major Arcana</button><button type="button" data-topic="angel">Angel message</button><button type="button" data-topic="horoscope">Horoscope</button><button type="button" data-topic="astrology">Astrology</button><button type="button" data-topic="numerology">Numerology</button><button type="button" data-topic="services">Rituals & talismans</button><button type="button" data-topic="fortuna">Shop – Fortune Spinner</button><button type="button" data-topic="about">About</button><button type="button" data-topic="booking">Free private reading</button><button type="button" data-topic="contact">Contact</button><button type="button" data-topic="sign-in">Sign in</button></div></details>
     </div>
   </header>
 
@@ -606,6 +608,7 @@ justify-self: start;
         <p class="draw-hint">
           Free symbolic readings for reflection and self-discovery.
         </p><button class="arcana-link" type="button" data-topic="major-arcana">Explore the Major Arcana</button><div id="reading-result" class="reading-result" aria-live="polite" hidden></div>
+        <div class="reading-booking"><p>Would you like a private reading with Alissa? Book a free 10-minute session. No payment or camera required.</p><a class="booking-link" href="https://cal.com/spiritualissa/free-reading">Book a Free 10-Minute Reading</a></div>
         <div class="reading-support"><p>If a reading brought you clarity, you can support my work. All readings remain free.</p><a class="support-link" href="https://donate.stripe.com/14A5kD4ZZgumaCjcH67g402">Buy Spiritualissa a Coffee</a></div>
       </section>
 
@@ -786,7 +789,7 @@ justify-self: start;
         © 2025 Spiritualissa. All rights reserved.
         <div class="footer-links">
           <a href="#about" data-topic="about">About Spiritualissa</a> ·
-          <a href="#booking" data-topic="booking">Book a private reading</a> ·
+          <a href="#booking" data-topic="booking">Book a free private reading</a> ·
           <a href="https://donate.stripe.com/14A5kD4ZZgumaCjcH67g402">Support Spiritualissa</a>
         </div>
       </footer>
@@ -851,7 +854,6 @@ const topics={
  'astrology':['Astrology','Explore astrology as a symbolic language for self-reflection. Your Sun sign represents identity, the Moon sign describes emotional patterns, and the rising sign is associated with how you meet the world.','A full birth chart uses your date, time and place of birth. This section is an introduction, not a calculated birth chart.'],
  'about':['About Spiritualissa','Angel guidance, rituals and tarot for self-reflection and personal growth. Tarot is not about waiting for destiny to happen. It is about discovering the possibilities that lie ahead and finding the courage to shape your own future.'],
  'contact':['Contact','Contact details will be added when they are ready. In the meantime, you can explore the free readings and angel messages.'],
- 'booking':['Book a private reading','Private reading booking is not open yet. Check back for appointment details. You can still enjoy the free readings on this website.'],
  'sign-in':['Sign in','Member accounts are not available yet. You do not need an account to use the free readings.'],
  'love-ritual':['Love Ritual','Set aside a quiet moment to reflect on love, self-respect, and the connections you wish to nurture. Write down what you value in a relationship. A ritual can be a symbolic reminder of your intentions, not a way to control another person.'],
  'money-ritual':['Money Ritual','Reflect on your relationship with abundance and practical resources. Write down one achievable goal and a small action to support it. Rituals are symbolic and do not guarantee financial outcomes.'],
@@ -896,7 +898,8 @@ function showTopic(key){const menu=$('mobile-menu');if(menu)menu.open=false;
  if(key==='services'){services(true);sidebar.scrollIntoView({behavior:'smooth',block:'start'});return;}
  content.replaceChildren();if(key==='horoscope'){heading.textContent='Zodiac reflection';content.append(el('p','Choose your zodiac sign for a symbolic reflection. This is not a live astrological forecast.'));const label=el('label','Your zodiac sign');label.htmlFor='zodiac-select';const select=el('select');select.id='zodiac-select';zodiac.forEach(([n])=>{const o=el('option',n);o.value=n;select.append(o);});content.append(label,select);const out=el('p',undefined,'topic-output');out.setAttribute('aria-live','polite');action('Show reflection',()=>{out.textContent=zodiac.find(([n])=>n===select.value)[1];});content.append(out);
  }else if(key==='numerology'){heading.textContent='Numerology';content.append(el('p','Explore your symbolic Life Path number. Your birth date stays in your browser and is not sent anywhere.'));const label=el('label','Birth date');label.htmlFor='birth-date';const input=el('input');input.type='date';input.id='birth-date';input.max=new Date().toISOString().slice(0,10);content.append(label,input);const out=el('p',undefined,'topic-output');out.setAttribute('aria-live','polite');const meanings={1:'Independence and initiative',2:'Cooperation and sensitivity',3:'Expression and creativity',4:'Stability and structure',5:'Freedom and adaptability',6:'Care and responsibility',7:'Reflection and learning',8:'Ambition and responsibility',9:'Compassion and completion',11:'Intuition and inspiration',22:'Building and vision',33:'Compassionate service'};action('Calculate',()=>{if(!input.value||!input.checkValidity()){out.textContent='Please enter a valid birth date.';return;}let n=input.value.replace(/\D/g,'').split('').reduce((s,d)=>s+Number(d),0);while(n>9&&![11,22,33].includes(n)){n=String(n).split('').reduce((s,d)=>s+Number(d),0);}out.textContent='Life Path '+n+': '+meanings[n]+'. A symbolic theme for reflection, not a prediction.';});content.append(out);
- }else if(key==='more'){heading.textContent='Explore Spiritualissa';[['tarot','Tarot readings'],['major-arcana','Major Arcana'],['angel','Angel message'],['services','Rituals and talismans'],['fortuna','Shop – Fortune Spinner'],['about','About Spiritualissa'],['booking','Private reading'],['articles','Articles']].forEach(([k,n])=>action(n,()=>{dialog.close();showTopic(k);}));
+ }else if(key==='booking'){heading.textContent='Book a free private reading';content.append(el('p','Enjoy a private, 10-minute tarot reading with Alissa. Choose a time that suits you. No payment is required and you can keep your camera off.'));const links=el('div',undefined,'booking-actions');const book=el('a','Book your free reading','booking-link');book.href='https://cal.com/spiritualissa/free-reading';const support=el('a','Support Spiritualissa (optional)','support-link');support.href='https://donate.stripe.com/14A5kD4ZZgumaCjcH67g402';links.append(book,support);content.append(links,el('p','Any contribution is entirely optional. You are welcome to book without donating.'));
+ }else if(key==='more'){heading.textContent='Explore Spiritualissa';[['tarot','Tarot readings'],['major-arcana','Major Arcana'],['angel','Angel message'],['services','Rituals and talismans'],['fortuna','Shop – Fortune Spinner'],['about','About Spiritualissa'],['booking','Free private reading'],['articles','Articles']].forEach(([k,n])=>action(n,()=>{dialog.close();showTopic(k);}));
  }else{const entry=topics[key];if(!entry)return;heading.textContent=entry[0];entry.slice(1).forEach(p=>content.append(el('p',p)));}
  if(!dialog.open)dialog.showModal();}
  document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();showTopic(b.dataset.topic);}));
