@@ -444,6 +444,25 @@ justify-self: start;
     .fortuna-note{font-size:12px;line-height:1.5;text-align:center;color:#e5c7ab;opacity:.85;}
     @media(max-width:600px){.fortuna-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}.fortuna-grid figure{border-radius:11px;}.fortuna-grid figcaption{font-size:12px;padding:8px 4px;}}
 
+
+    /* Free gift and optional support */
+    .spinner-order{max-width:620px;margin:20px auto 24px;padding:22px;border:1px solid #d5ab6999;border-radius:18px;background:linear-gradient(145deg,#321a43,#21102e);text-align:left;}
+    .spinner-order h3{margin:0 0 8px;font-size:clamp(22px,3vw,27px);color:#ffda99;text-align:center;}
+    .spinner-order p{margin:8px 0;line-height:1.55;color:#ffe5c7;font-size:15px;}
+    .spinner-order .order-copy{text-align:center;margin:0 0 16px;}
+    .spinner-order label{display:block;color:#ffda99;font-weight:600;margin:14px 0 7px;}
+    .spinner-order select{display:block;width:100%;max-width:100%;padding:12px;border:1px solid #d0a368;border-radius:10px;background:#170b26;color:#ffeacd;font:inherit;}
+    .spinner-order .order-totals{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin:16px 0;padding:13px 0;border-top:1px solid #d5ab6944;border-bottom:1px solid #d5ab6944;font-size:15px;color:#ffe5c7;}
+    .order-totals strong{color:#ffda99;}
+    .spinner-order .checkout-button,.support-link{display:inline-flex;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;padding:12px 20px;border-radius:24px;text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;}
+    .spinner-order .checkout-button{width:100%;background:#f6c57c;color:#2b0d17;box-shadow:0 0 14px #f6c57c33;}
+    .spinner-order .checkout-button[aria-disabled=true]{opacity:.48;pointer-events:none;cursor:not-allowed;}
+    .support-link{border:1px solid #d5ab69;background:#30173f;color:#ffda99;}
+    .spinner-order .optional-support{border-top:1px solid #d5ab6944;margin-top:18px;padding-top:14px;text-align:center;}
+    .reading-support{margin-top:20px;text-align:center;}
+    .reading-support p{margin:8px 0;font-size:14px;color:#e5c7ab;line-height:1.5;}
+    @media(max-width:600px){.spinner-order{padding:17px;}.spinner-order .checkout-button,.spinner-order .support-link{width:100%;}}
+
     /* Fortune Spinner guide card */
     .spinner-guide{max-width:760px;margin:22px auto 26px;text-align:left;}
     .spinner-guide-title{font:600 clamp(21px,3vw,27px)/1.25 Georgia,serif;color:#ffda99;text-align:center;margin:0 0 16px;}
@@ -587,6 +606,7 @@ justify-self: start;
         <p class="draw-hint">
           Free symbolic readings for reflection and self-discovery.
         </p><button class="arcana-link" type="button" data-topic="major-arcana">Explore the Major Arcana</button><div id="reading-result" class="reading-result" aria-live="polite" hidden></div>
+        <div class="reading-support"><p>If a reading brought you clarity, you can support my work. All readings remain free.</p><a class="support-link" href="https://donate.stripe.com/14A5kD4ZZgumaCjcH67g402">Buy Spiritualissa a Coffee</a></div>
       </section>
 
       <section class="card fortuna-card" id="fortuna" tabindex="-1" aria-labelledby="fortuna-title">
@@ -598,6 +618,135 @@ justify-self: start;
           <figure hidden><img alt="A close-up of the handmade Fortune Spinner and its iridescent symbols in Alissa’s hand" width="640" height="640" data-still-time="23.18"><figcaption>Close-up of the real pendant</figcaption></figure>
         </div>
         <p class="fortuna-instructions"><strong>Ask a question. Spin. Discover your answer.</strong> Hold the top loop and flick the outer wheel. When it stops, the symbol indicated by the pointer reveals an answer to your question.</p>
+
+        <section class="spinner-order" aria-labelledby="spinner-order-title">
+          <h3 id="spinner-order-title">Get your free Fortune Spinner</h3>
+          <p class="order-copy">The pendant is a gift. You only pay the postage to your destination.</p>
+          <label for="spinner-destination">Shipping destination</label>
+          <select id="spinner-destination">
+            <option value="">Choose your country</option>
+            <option value="AX" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Åland Islands — €13.49</option>
+            <option value="AL" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Albania — €13.49</option>
+            <option value="DZ" data-url="https://buy.stripe.com/00w6oHcsr7XQ11J36w7g408" data-postage="15.49">Algeria — €15.49</option>
+            <option value="AD" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Andorra — €13.49</option>
+            <option value="AR" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Argentina — €17.49</option>
+            <option value="AM" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Armenia — €16.49</option>
+            <option value="AU" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Australia — €17.49</option>
+            <option value="AT" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Austria — €6.99</option>
+            <option value="AZ" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Azerbaijan — €16.49</option>
+            <option value="BH" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Bahrain — €16.49</option>
+            <option value="BD" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Bangladesh — €16.49</option>
+            <option value="BE" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Belgium — €6.99</option>
+            <option value="BA" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Bosnia &amp; Herzegovina — €13.49</option>
+            <option value="BW" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Botswana — €16.49</option>
+            <option value="BR" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Brazil — €17.49</option>
+            <option value="BG" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Bulgaria — €6.99</option>
+            <option value="CA" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Canada — €17.49</option>
+            <option value="CL" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Chile — €17.49</option>
+            <option value="CN" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">China — €16.49</option>
+            <option value="CO" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Colombia — €17.49</option>
+            <option value="CR" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Costa Rica — €17.49</option>
+            <option value="CI" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Côte d’Ivoire — €16.49</option>
+            <option value="HR" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Croatia — €6.99</option>
+            <option value="CY" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Cyprus — €6.99</option>
+            <option value="CZ" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Czechia — €6.99</option>
+            <option value="DK" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Denmark — €6.99</option>
+            <option value="EC" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Ecuador — €17.49</option>
+            <option value="EG" data-url="https://buy.stripe.com/00w6oHcsr7XQ11J36w7g408" data-postage="15.49">Egypt — €15.49</option>
+            <option value="EE" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Estonia — €6.99</option>
+            <option value="FO" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Faroe Islands — €13.49</option>
+            <option value="FJ" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Fiji — €17.49</option>
+            <option value="FI" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Finland — €6.99</option>
+            <option value="FR" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">France — €6.99</option>
+            <option value="GE" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Georgia — €16.49</option>
+            <option value="DE" data-url="https://buy.stripe.com/9B628r3VV3HA4dV9uU7g403" data-postage="4.49">Germany — €4.49</option>
+            <option value="GH" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Ghana — €16.49</option>
+            <option value="GI" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Gibraltar — €13.49</option>
+            <option value="GR" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Greece — €6.99</option>
+            <option value="GG" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Guernsey — €13.49</option>
+            <option value="HK" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Hong Kong — €16.49</option>
+            <option value="HU" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Hungary — €6.99</option>
+            <option value="IS" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Iceland — €13.49</option>
+            <option value="IN" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">India — €16.49</option>
+            <option value="ID" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Indonesia — €16.49</option>
+            <option value="IE" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Ireland — €6.99</option>
+            <option value="IT" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Italy — €6.99</option>
+            <option value="JP" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Japan — €16.49</option>
+            <option value="JE" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Jersey — €13.49</option>
+            <option value="JO" data-url="https://buy.stripe.com/00w6oHcsr7XQ11J36w7g408" data-postage="15.49">Jordan — €15.49</option>
+            <option value="KZ" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Kazakhstan — €16.49</option>
+            <option value="KE" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Kenya — €16.49</option>
+            <option value="XK" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Kosovo — €13.49</option>
+            <option value="KW" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Kuwait — €16.49</option>
+            <option value="LV" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Latvia — €6.99</option>
+            <option value="LI" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Liechtenstein — €13.49</option>
+            <option value="LT" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Lithuania — €6.99</option>
+            <option value="LU" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Luxembourg — €6.99</option>
+            <option value="MG" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Madagascar — €16.49</option>
+            <option value="MY" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Malaysia — €16.49</option>
+            <option value="MT" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Malta — €6.99</option>
+            <option value="MU" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Mauritius — €16.49</option>
+            <option value="MX" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Mexico — €17.49</option>
+            <option value="MD" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Moldova — €13.49</option>
+            <option value="ME" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Montenegro — €13.49</option>
+            <option value="MA" data-url="https://buy.stripe.com/00w6oHcsr7XQ11J36w7g408" data-postage="15.49">Morocco — €15.49</option>
+            <option value="MZ" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Mozambique — €16.49</option>
+            <option value="NA" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Namibia — €16.49</option>
+            <option value="NP" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Nepal — €16.49</option>
+            <option value="NL" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Netherlands — €6.99</option>
+            <option value="NZ" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">New Zealand — €17.49</option>
+            <option value="NG" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Nigeria — €16.49</option>
+            <option value="MK" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">North Macedonia — €13.49</option>
+            <option value="NO" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Norway — €13.49</option>
+            <option value="OM" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Oman — €16.49</option>
+            <option value="PK" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Pakistan — €16.49</option>
+            <option value="PE" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Peru — €17.49</option>
+            <option value="PH" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Philippines — €16.49</option>
+            <option value="PL" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Poland — €6.99</option>
+            <option value="PT" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Portugal — €6.99</option>
+            <option value="QA" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Qatar — €16.49</option>
+            <option value="RO" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Romania — €6.99</option>
+            <option value="RW" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Rwanda — €16.49</option>
+            <option value="SM" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">San Marino — €13.49</option>
+            <option value="SA" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Saudi Arabia — €16.49</option>
+            <option value="SN" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Senegal — €16.49</option>
+            <option value="RS" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Serbia — €13.49</option>
+            <option value="SC" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Seychelles — €16.49</option>
+            <option value="SG" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Singapore — €16.49</option>
+            <option value="SK" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Slovakia — €6.99</option>
+            <option value="SI" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Slovenia — €6.99</option>
+            <option value="ZA" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">South Africa — €16.49</option>
+            <option value="KR" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">South Korea — €16.49</option>
+            <option value="ES" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Spain — €6.99</option>
+            <option value="LK" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Sri Lanka — €16.49</option>
+            <option value="SE" data-url="https://buy.stripe.com/5kQ14n4ZZ0vo4dV22s7g405" data-postage="6.99">Sweden — €6.99</option>
+            <option value="CH" data-url="https://buy.stripe.com/14AdR9gIHfqi8ub4aA7g404" data-postage="10.99">Switzerland — €10.99</option>
+            <option value="TW" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Taiwan — €16.49</option>
+            <option value="TZ" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Tanzania — €16.49</option>
+            <option value="TH" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Thailand — €16.49</option>
+            <option value="TN" data-url="https://buy.stripe.com/00w6oHcsr7XQ11J36w7g408" data-postage="15.49">Tunisia — €15.49</option>
+            <option value="TR" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Türkiye — €13.49</option>
+            <option value="UG" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Uganda — €16.49</option>
+            <option value="AE" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">United Arab Emirates — €16.49</option>
+            <option value="GB" data-url="https://buy.stripe.com/14AdR9gIHfqi8ub4aA7g404" data-postage="10.99">United Kingdom — €10.99</option>
+            <option value="UY" data-url="https://buy.stripe.com/7sY9ATakj2Dw4dVePe7g406" data-postage="17.49">Uruguay — €17.49</option>
+            <option value="VA" data-url="https://buy.stripe.com/dRm6oHcsr7XQh0HgXm7g407" data-postage="13.49">Vatican City — €13.49</option>
+            <option value="VN" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Vietnam — €16.49</option>
+            <option value="ZM" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Zambia — €16.49</option>
+            <option value="ZW" data-url="https://buy.stripe.com/4gM00jgIH6TM39RfTi7g409" data-postage="16.49">Zimbabwe — €16.49</option>
+          </select>
+          <div class="order-totals" aria-live="polite">
+            <span>Fortune Spinner</span><strong>€0.00</strong>
+            <span>Postage</span><strong id="spinner-postage">Choose a country</strong>
+            <strong>Total</strong><strong id="spinner-total">—</strong>
+          </div>
+          <a class="checkout-button" id="spinner-checkout" aria-disabled="true" tabindex="-1">Continue to secure checkout</a>
+          <p>Stripe collects your delivery address and postage payment. Available destinations are listed above; US delivery is not currently offered.</p>
+          <div class="optional-support">
+            <p>Would you like to support my work with an additional gift? It's entirely optional.</p>
+            <a class="support-link" href="https://donate.stripe.com/14A5kD4ZZgumaCjcH67g402">Support Spiritualissa ♡</a>
+          </div>
+        </section>
         <section class="spinner-guide" aria-labelledby="spinner-guide-title">
           <h3 class="spinner-guide-title" id="spinner-guide-title">Discover the meaning of your symbol</h3>
           <div class="spinner-guide-grid">
@@ -637,7 +786,8 @@ justify-self: start;
         © 2025 Spiritualissa. All rights reserved.
         <div class="footer-links">
           <a href="#about" data-topic="about">About Spiritualissa</a> ·
-          <a href="#booking" data-topic="booking">Book a private reading</a>
+          <a href="#booking" data-topic="booking">Book a private reading</a> ·
+          <a href="https://donate.stripe.com/14A5kD4ZZgumaCjcH67g402">Support Spiritualissa</a>
         </div>
       </footer>
     </main>
@@ -753,6 +903,9 @@ function showTopic(key){const menu=$('mobile-menu');if(menu)menu.open=false;
 })();
 </script>
 
+<script>
+(function(){const select=document.getElementById('spinner-destination'),checkout=document.getElementById('spinner-checkout'),postage=document.getElementById('spinner-postage'),total=document.getElementById('spinner-total');if(!select||!checkout)return;function update(){const choice=select.selectedOptions[0];const url=choice.dataset.url;const amount=choice.dataset.postage;if(url&&amount){checkout.href=url;checkout.removeAttribute('aria-disabled');checkout.removeAttribute('tabindex');postage.textContent='€'+amount;total.textContent='€'+amount;}else{checkout.removeAttribute('href');checkout.setAttribute('aria-disabled','true');checkout.setAttribute('tabindex','-1');postage.textContent='Choose a country';total.textContent='—';}}select.addEventListener('change',update);update();})();
+</script>
 </body>
 </html>
 
